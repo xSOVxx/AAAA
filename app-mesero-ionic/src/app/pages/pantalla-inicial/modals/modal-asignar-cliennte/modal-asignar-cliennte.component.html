@@ -1,0 +1,42 @@
+<ng-container
+  *ngIf="{
+    isLoading: isLoading$ | async,
+    customerList: customerList$ | async
+  } as vm"
+>
+
+<div class="modal-content !h-[435px]">
+  <span class="title-modal">Asignar cliente</span>
+  <div class="ui-select-content">
+    <div class="ui-select"
+    [ngClass]="{ 'selected': typeCustomerSelected === TIPO_DOCUMENTO_DNI }" 
+    (click)="seleccionar(TIPO_DOCUMENTO_DNI)">Personas</div>
+    <div class="ui-select"
+    [ngClass]="{ 'selected': typeCustomerSelected === TIPO_DOCUMENTO_RUC }" 
+    (click)="seleccionar(TIPO_DOCUMENTO_RUC)">Empresas</div>
+  </div>
+  <div class="flex">
+    <div class="search adicional-search p-0">
+      <fa-icon [icon]="['far','search']" class="text-text-25 text-sm"></fa-icon>
+      <ion-input fill="outline" placeholder="Buscar cliente" style="--border-width: 0px !important" [(ngModel)]="querySearchCliente" debounce="500" (ngModelChange)="obtenerClientes()"></ion-input>
+    </div>
+    <div class="button-plus-circle" (click)="modalregistrarcliente()">
+      <fa-icon [icon]="['fas','plus-circle']" class="text-xs"></fa-icon>
+    </div>
+  </div>
+  <div class="dflex gap-4 max-h-[300px] overflow-auto" *ngIf="!vm.isLoading && vm.customerList && vm.customerList.length > 0">
+    <div class="clientes hover:bg-Background-light"
+      *ngFor="let customer of vm.customerList" (click)="seleccionarcliente(customer)">
+      <span class="text-sm">{{customer.customer_name}}</span>
+      <span class="text-text-45 text-xs">
+          <span class="text-xs text-text-45" *ngIf="customer.customer_typedocument == TIPO_DOCUMENTO_DNI">DNI</span>
+          <span class="text-xs text-text-45" *ngIf="customer.customer_typedocument == TIPO_DOCUMENTO_RUC">RUC</span>
+        : {{customer.customer_numberdocument}}</span>
+    </div>
+  </div>
+</div>
+<app-loading class="z-50" *ngIf="vm.isLoading"></app-loading>
+
+</ng-container>
+
+

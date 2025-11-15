@@ -1,0 +1,44 @@
+<div class="content-validacion-datos">
+  <div class="dflex gap-2.5">
+    <fa-icon [icon]="['fas', 'user']" class="text-3xl text-primary text-center"></fa-icon>
+    <span class="text-center title-modal">¡Bienvenido!</span>
+    <span class="text-sm text-center">Por favor ingresa tu correo y contraseña para acceder</span>
+    <div *ngIf="mostrarCaja && cajaSeleccionada" class="card-caja fondo-y-border">
+      <div class="caja-info">
+        <span class="caja title-secon">
+          <fa-icon [icon]="['fas', 'cash-register']" class="text-xxs text-primary"></fa-icon>
+          {{ cajaSeleccionada.nombre }}
+        </span>
+        <span class="title-secon text-xs text-text-45">IP: {{ cajaSeleccionada.ip }}</span>
+      </div>
+      <div class="info-container">
+        <fa-icon *ngIf="cajaSeleccionada.estado === 'abierta'" [icon]="['fas', 'circle']" class="text-xxss text-green-500"></fa-icon>
+        <fa-icon *ngIf="cajaSeleccionada.estado === 'cerrada'" [icon]="['fas', 'circle']" class="text-xxss text-danger"></fa-icon>
+        <div class="dflex gap-0 w-full">
+          <span class="text-xs">Aperturada por:</span>
+          <span class="text-xs text-text-45">{{ cajaSeleccionada.aperturadaPor }}</span>
+        </div>
+        <div class="dflex gap-0 flex-none">
+          <span class="hora">
+            <fa-icon [icon]="['fas', 'clock-rotate-left']" class="text-xxs"></fa-icon>
+            {{ cajaSeleccionada.fecha }}</span>
+          <span class="hora">
+            <fa-icon [icon]="['fas', 'clock']" class="text-xxs"></fa-icon>
+            {{ cajaSeleccionada.hora }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form action="" class="dflex gap-2.5">
+    <div class="input-content">
+      <ion-input class="input" type="text" placeholder="Ingresa tu correo" (ionInput)="actualizarUsuario($event)"></ion-input>
+      <fa-icon [icon]="['fas', 'user']" class="text-xs text-[#878787] px-1"></fa-icon>
+    </div>
+    <div class="input-content">
+      <ion-input class="input" type="{{ mostrarcontrasena ? 'text' : 'password' }}"  placeholder="************" (ionInput)="actualizarContrasena($event)"></ion-input> 
+      <span class="px-1 z-10" (click)="togglePassword()">
+        <fa-icon [icon]="['fal', mostrarcontrasena ? 'eye' : 'eye-slash']" class="text-xs"></fa-icon>
+      </span>
+    </div>
+  </form>
+</div>

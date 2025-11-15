@@ -1,0 +1,207 @@
+<div class="product-content">
+  <div class="flex items-center gap-2 w-full">
+    <div class="search">
+      <ion-input class="input" type="text" placeholder="Buscar" (ionFocus)="showSearchComponent()"></ion-input> 
+      <!-- <ion-searchbar style="border-width: 0px !important; height: 33px !important" placeholder="Buscar"></ion-searchbar> -->
+    </div>
+  </div>
+  <div class="product-content !gap-2.5">
+    <div class="content-salon">
+      <div class="select !font-medium relative inline-block">
+        <ion-select class="!text-primary select-c" interface="action-sheet" mode="ios" cancelText="Cancelar"
+        [value]="selectedItem" (ionChange)="selectItem($event)">
+          <ion-select-option 
+            *ngFor="let item of items" 
+            [value]="item.valor">
+            {{ item.valor }}
+          </ion-select-option>
+        </ion-select>
+        <ion-icon name="chevron-down-outline" class="custom-icon"></ion-icon>
+      </div>
+      <div (click)="openSelect()" class="select1-f">
+        <fa-icon [icon]="selectedFormat.icon " class="text-lg"></fa-icon>
+        <span class="text-[#3B82F6]">
+          <fa-icon [icon]="['fas','angle-down']" class="text-sm"></fa-icon>
+        </span>
+      </div>
+      <!-- ion-select oculto -->
+      <ion-select #selectElem interface="action-sheet" mode="ios" cancelText="Cancelar" (ionChange)="closeModal($event)" [value]="selectedFormat" 
+        [compareWith]="compareOptions" style="display: none;">
+        <ion-select-option *ngFor="let item of options" [value]="item">
+          {{ item.valor }}
+        </ion-select-option>
+      </ion-select>
+    </div>
+
+    <ng-container>
+
+      <ng-container *ngIf="selectedFormat.valor === 'Columna'">
+
+        <ng-container *ngIf="selectedItem === 'Categoría'">
+
+          <div class="contenedorprinc flex-none !h-8 no-scroll !gap-0" *ngIf="selectedCategory">
+            <div class="categorias-sub">
+              <div class="todas" (click)="selectedCategory = null"><fa-icon [icon]="['fas','angle-left']" class="text-xs"></fa-icon> Todas</div>
+            </div>
+            <div class="contenedorprinc !h-8 no-scroll gap-2" >
+              <div class="sub" *ngFor="let categoria of carta" 
+                  [ngClass]="{ 'bg-[#ECF4FF] text-primary': selectedCategory?.category_id === categoria?.category_id }"
+                  (click)="selectCategory(categoria)">
+                  {{ categoria.category_name }}
+              </div>
+            </div>
+          </div>
+          
+          <div class="conteiner-prod no-scroll">
+            <!-- Categorías principales -->
+            <div class="content-categorias" *ngIf="!selectedCategory">
+              <div class="categorias !border-b-primary border-b-[5px]" 
+                *ngFor="let categoria of carta" 
+                (click)="selectCategory(categoria)">
+                <img *ngIf="categoria.category_urlimage" [src]="categoria.category_urlimage" alt="{{ categoria.category_name }}" class="md:!h-[103px]">
+                <div class="title-cat md:!text-sm"><span class="text-center line-clamp-2 uppercase">{{ categoria.category_name }}</span></div>
+              </div>
+            </div>
+            
+            <!-- Contenido de categoría seleccionada -->
+            <div class="content-categorias" *ngIf="selectedCategory && !selectedSub">
+              <div class="categorias !border-b-primary border-b-[5px]" 
+                *ngFor="let subcategoria of selectedCategory.subcategories" 
+                (click)="selectSub(subcategoria)">
+                <div class="absolute -left-px -top-px px-2.5 py-1 bg-[#6F9AF1] font-semibold text-[8px] rounded-br-[10px] rounded-tl-[10px] z-10">
+                  <span class="text-subC">Subcateg.</span>
+                </div>
+                <img *ngIf="subcategoria.category_urlimage" [src]="subcategoria.category_urlimage" alt="{{ subcategoria.category_name }}">
+                <span class="title-sub font-semibold">{{ subcategoria.category_name }}</span>
+              </div>
+              <div class="categorias" *ngFor="let producto of selectedCategory.products" (click)="modalProductos(producto)">
+                <img *ngIf="producto.product_urlimage" [src]="producto.product_urlimage" alt="{{ producto.product_name }}">
+                <span class="title-sub">{{ producto.product_name }}</span>
+                <span class="precio-cont"> S/ {{ producto.product_price | number : '1.2-2' }}</span>
+              </div>
+            </div>
+            
+            <!-- Subcategoría seleccionada -->
+            <div class="flex items-center gap-2 p-2 pt-0" (click)="selectedSub = null" *ngIf="selectedCategory && selectedSub ">
+              <fa-icon [icon]="['fas','angle-left']" class="text-xs text-text-85"></fa-icon>
+              <span class="text-sm font-semibold">Regresar a {{selectedCategory.category_name}}</span>
+            </div>
+            <div class="content-categorias" *ngIf="selectedSub">
+              <div class="categorias" 
+                *ngFor="let producto of selectedProducts" (click)="modalProductos(producto)">
+                <img *ngIf="producto.product_urlimage" [src]="producto.product_urlimage" alt="{{ producto.product_urlimage }}">
+                <span class="title-sub">{{ producto.product_name }}</span>
+                <span class="precio-cont">S/ {{ producto.product_price | number : '1.2-2' }}</span>
+              </div>
+            </div>
+            
+            <!-- ESTE EMPTY DEBE SALIR CUANDO NO HAY CATEGORIAS -->
+            <!-- <app-emptys class="h-full w-full" *ngIf="selectedItem === 'Categoría' && (!listacategoria || listacategoria.length === 0)"
+              imageSrc="assets/img/emptyadic.png"
+              title="No hay categorías disponibles"
+              text="Crea nuevas categorías para organizar mejor tus productos y facilitar su búsqueda.">
+            </app-emptys> -->
+            <!-- ESTE EMPTY DEBE SALIR CUANDO NO HAY PRODUCTOS -->
+            <!-- <app-emptys class="h-full w-full" *ngIf="selectedCategory && !selectedSub && (selectedCategory?.subcategorias?.length === 0 || !selectedCategory?.subcategorias) && (selectedCategory?.producto?.length === 0 || !selectedCategory?.producto)"
+              imageSrc="assets/img/emptyadic.png"
+              title="No hay productos disponibles"
+              text="Crea nuevas categorías para organizar mejor tus productos y facilitar su búsqueda.">
+            </app-emptys> -->
+
+          </div>
+        </ng-container>
+      
+        <!-- Favoritos -->
+        <!-- <ng-container *ngIf="selectedItem === 'Favoritos'">
+          <div class="conteiner-prod no-scroll">
+            <div class="content-categorias">
+              <div class="categorias" 
+                *ngFor="let favor of listadofavoritos" (click)="modalProductos()">
+                <img [src]="favor.imagen" alt="{{ favor.nombre }}">
+                <span class="title-sub">{{ favor.nombre }}</span>
+                <span class="precio-cont">{{ favor.total }}</span>
+              </div>
+            </div>
+          </div>
+        </ng-container> -->
+        
+      </ng-container>
+  
+      <ng-container *ngIf="selectedFormat.valor === 'Lista'">
+        <ng-container *ngIf="selectedItem === 'Categoría'">
+          <div class="contenedorprinc flex-none !h-8 no-scroll !gap-0" *ngIf="selectedCategory">
+            <div class="categorias-sub">
+              <div class="todas" (click)="selectedCategory = null"><fa-icon [icon]="['fas','angle-left']" class="text-xs"></fa-icon> Todas</div>
+            </div>
+            <div class="contenedorprinc !h-8 no-scroll gap-2">
+              <div class="sub" *ngFor="let categoria of carta" 
+                  [ngClass]="{ 'bg-[#ECF4FF] text-primary':  selectedCategory?.category_id === categoria?.category_id }"
+                  (click)="selectCategory(categoria)">
+                  {{ categoria.category_name }}
+              </div>
+            </div>
+          </div>
+          
+          <div class="conteiner-prod no-scroll">
+            <div class="content-categorias1" *ngIf="!selectedCategory">
+              <div class="categorias1" *ngFor="let categoria of carta" (click)="selectCategory(categoria)">
+                <img  *ngIf="categoria.category_urlimage" [src]="categoria.category_urlimage" width="46px" height="46px" class="img1" alt="{{ categoria.category_name }}">
+                <div class="title-cat1"><span class="line-clamp-2 uppercase">{{ categoria.category_name }}</span></div>
+                <div class="prod1 flex-none">
+                  <span class="title text-primary text-center">{{ formatTwoDigits(categoria?.numero_productos ?? 0 )}}</span>
+                  <span class="text-pr">PRODUCTOS</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="content-categorias1" *ngIf="selectedCategory && !selectedSub">
+              <div class="categorias1 border-b-cat" *ngFor="let subcategoria of selectedCategory.subcategories" (click)="selectSub(subcategoria)">
+                <img *ngIf="subcategoria.category_urlimage" [src]="subcategoria.category_urlimage" width="46px" height="42px" class="img1" alt="{{ subcategoria.category_name }}">
+                <div class="prod1 gap-0">
+                  <span class="title-sub text-[#363636] text-left !text-sm font-bold">{{ subcategoria.category_name }}</span>
+                  <span class="text-xs">{{ formatTwoDigits(subcategoria?.numero_productos ?? 0) }} PRODUCTOS</span>
+                </div>
+              </div>
+              <div class="categorias1 border-b-cat" *ngFor="let producto of selectedCategory.products" (click)="modalProductos(producto)">
+                <img *ngIf="producto.product_urlimage" [src]="producto.product_urlimage" width="46px" height="42px" class="img1" alt="{{ producto.product_name }}">
+                <div class="prod1 w-full gap-0">
+                  <span class="title-sub text-left font-medium !text-sm">{{ producto.product_name }}</span>
+                  <!-- <span class="text-[10px] text-[#646464]">Regular</span> -->
+                </div>
+                <span class="precio-cont1 md:!text-sm flex-none">{{ producto.product_price | number : '1.2-2'}}</span>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-2 p-2 pt-0" (click)="selectedSub = null" *ngIf="selectedCategory && selectedSub">
+              <fa-icon [icon]="['fas','angle-left']" class="text-xs text-text-85"></fa-icon>
+              <span class="text-sm font-semibold">Regresar a {{selectedCategory.category_name}}</span>
+            </div>
+            <div class="content-categorias1" *ngIf="selectedSub">
+              <div class="categorias1 border-b-cat" *ngFor="let producto of selectedProducts" (click)="modalProductos(producto)">
+                <img *ngIf="producto.product_urlimage" [src]="producto.product_urlimage" width="46px" height="42px" class="img1" alt="{{ producto.product_name }}">
+                <div class="prod1 w-full gap-0">
+                  <span class="title-sub text-left font-medium !text-sm">{{ producto.product_name }}</span>
+                  <!-- <span class="text-[10px] text-[#646464]">Regular</span> -->
+                </div>
+                <span class="precio-cont1 md:!text-sm flex-none">{{ producto.product_price | number : '1.2-2'}}</span>
+              </div>
+            </div>
+
+            <!-- <app-emptys class="h-full w-full" *ngIf="selectedItem === 'Categoría' && (!listacategoria || listacategoria.length === 0)"
+              imageSrc="assets/img/emptyadic.png"
+              title="No hay categorías disponibles"
+              text="Crea nuevas categorías para organizar mejor tus productos y facilitar su búsqueda.">
+            </app-emptys>
+            <app-emptys class="h-full w-full" *ngIf="selectedCategory && !selectedSub && (selectedCategory?.subcategorias?.length === 0 || !selectedCategory?.subcategorias) && (selectedCategory?.producto?.length === 0 || !selectedCategory?.producto)"
+              imageSrc="assets/img/emptyadic.png"
+              title="No hay productos disponibles"
+              text="Crea nuevas categorías para organizar mejor tus productos y facilitar su búsqueda.">
+            </app-emptys> -->
+
+          </div>
+        </ng-container>
+      </ng-container>
+
+    </ng-container>
+  </div>
+</div>

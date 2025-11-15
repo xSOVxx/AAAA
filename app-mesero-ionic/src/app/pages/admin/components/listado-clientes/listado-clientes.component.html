@@ -1,0 +1,69 @@
+<ion-content [fullscreen]="true" 
+  *ngIf="{
+    isLoading: isLoading$ | async,
+    customerList: customerList$ | async
+  } as vm"
+>
+  <!-- <app-sidebar sidebar [ispantallacocina]="true" (refreshEvent)="obtenerClientes()"></app-sidebar> -->
+  <div class="content h-[90.4%] pt-4 no-scroll">
+    <app-loading *ngIf="vm.isLoading"></app-loading>
+    <div class="sub-content gap-4 flex-col flex">
+      <div class="flex items-center pb-2 border-b border-text-5 gap-1.5">
+        <fa-icon [icon]="['fal','users']" class="text-xl"></fa-icon>
+        <span class="text-2xl font-bold font-montserrat">Clientes</span>
+      </div>
+      <div class="flex gap-4">
+        <ion-input fill="outline" placeholder="Buscar un cliente" [(ngModel)]="querySearchCliente" debounce="500" (ngModelChange)="obtenerClientes()"></ion-input>
+        <ion-select fill="outline" interface="popover" value="todos" class="w-56 custom-select relative" [(ngModel)]="typeCustomerSelected" (ngModelChange)="obtenerClientes()">
+          <ion-icon slot="end" name="chevron-down-outline" class="custom-chevron"></ion-icon>
+          <ion-select-option [value]="CUSTOMER_ALL">Todos</ion-select-option>
+          <ion-select-option [value]="CUSTOMER_PERSONA">Personas</ion-select-option>
+          <ion-select-option [value]="CUSTOMER_EMPRESAS">Empresa</ion-select-option>
+        </ion-select>
+        <ion-button class="w-fit" (click)="openModalnuevocliente()"><fa-icon [icon]="['fas','circle-plus']" class="text-xs pr-1.5"></fa-icon>Nuevo cliente</ion-button>
+      </div>
+      <div class="flex-grow flex flex-col gap-2 overflow-auto">
+        <table>
+          <tr class="bg-blues">
+            <th class="py-2 pl-2 text-left text-text-45 text-xs font-medium">Cliente</th>
+            <th class="text-text-45 text-xs font-medium">Tipo documento</th>
+            <th class="text-text-45 text-xs font-medium">Num. documento</th>
+            <th class="text-text-45 text-xs font-medium">Teléfono</th>
+            <th class="text-text-45 text-xs font-medium">Correo</th>
+            <th class="text-text-45 text-xs font-medium">Estado</th>
+            <th class="text-text-45 text-xs font-medium">Acciones</th>
+          </tr>
+          <tr class="border-b" *ngFor="let customer of vm.customerList;let i = index">
+            <td class="text-sm text-left font-bold pl-2">{{ customer.customer_name }}</td>
+            <td class="text-sm text-center">
+              <span class="text-xs text-text-45" *ngIf="customer.customer_typedocument == TIPO_DOCUMENTO_DNI">DNI</span>
+              <span class="text-xs text-text-45" *ngIf="customer.customer_typedocument == TIPO_DOCUMENTO_RUC">RUC</span>
+            </td>
+            <td class="text-sm text-center">{{ customer.customer_numberdocument }}</td>
+            <td class="text-sm text-center">{{ customer.customer_numberdocument }}</td>
+            <td class="text-sm text-center">{{ customer.customer_email }}</td>
+            <td class="text-sm text-center">
+              <span class="text-xs text-text-45" *ngIf="customer.customer_state == CUSTOMER_ACTIVO">Activo</span>
+              <span class="text-xs text-text-45" *ngIf="customer.customer_state == CUSTOMER_INACTIVO">Inactivo</span>
+            </td>
+            <td>
+              <div class="flex gap-4 justify-center py-2">
+                <ion-button class="w-10" fill="clear" (click)="openModalEditarCliente(customer)">
+                  <fa-icon [icon]="['far', 'edit']" class="text-xs text-primary"></fa-icon>
+                </ion-button>
+                <ion-button class="w-10" fill="clear" color="danger" (click)="onDeleteCliente(customer)" *ngIf="customer.customer_state == CUSTOMER_ACTIVO">
+                  <fa-icon [icon]="['far', 'minus-circle']" class="text-xs text-danger"></fa-icon>
+                </ion-button>
+
+                <ion-button class="w-10" fill="clear" color="primary" (click)="onActivarCliente(customer)" *ngIf="customer.customer_state == CUSTOMER_INACTIVO">
+                  <fa-icon [icon]="['far', 'circle-check']" class="text-xs text-success"></fa-icon>
+                </ion-button>
+
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</ion-content>

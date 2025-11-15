@@ -1,0 +1,149 @@
+<ion-header [translucent]="true" *ngIf="mesa">
+  <ion-toolbar>
+    <div class="header" [routerLink]="'/pantalla-inicial/lista-mesas/'+mesa?.tablee_id">
+      <span class="icon1"><fa-icon [icon]="['fas','angle-left']"></fa-icon></span>
+      <span class="title text-primary">{{mesa?.tablee_name}}</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <div class="content gap-2 overflow-auto">
+    <div class="dflex bg-white gap-3 w-full z-10 sticky pb-2 top-0">
+      <div class="mesa-content">
+        <div class="dflex gap-0">
+          <span class="text-xs font-bold">Mozo: <span class="font-normal">{{mesa?.mozo?.user_name ? mesa?.mozo?.user_name : 'Sin Asignar' }}</span></span>
+          <span class="text-xs font-bold">Zona: <span class="font-normal">{{mesa?.salon?.lounge_name}}</span></span>
+        </div>
+        <!-- <span class="badge">MESA: S02</span> -->
+      </div>
+      <!-- COMPROBANTES POR AHORA SIN UTILIZAR -->
+      <!-- <div class="flex gap-4">
+          <div [ngClass]="{'border-primary bg-primary-5': tipofacturaselec == tipvalue.valor }" (click)="seleccionado(tipvalue.valor)"
+            class="selectortipodepago" *ngFor="let tipvalue of tiposfacturacion; let i = index">
+            <span [ngClass]="{'text-primary': tipofacturaselec == tipvalue.valor }">{{tipvalue.valor}}</span>
+          </div>
+      </div> -->
+      <div class="w-full bg-primary-5 py-2 flex gap-2 items-center justify-center" (click)="modalasignarcliente()">
+        <fa-icon [icon]="['fal','user']" class="text-xs text-primary"></fa-icon>
+        <span class="text-sm font-medium underline text-primary truncate max-w-[300px]" *ngIf="mesa?.cliente">{{mesa?.cliente?.customer_name}}</span>
+        <span class="text-sm font-medium underline text-primary" *ngIf="!mesa?.cliente">Asignar cliente</span>
+      </div>
+    </div> 
+    <div class="flex justify-between items-center">
+      <ion-radio-group value="0" class="flex flex-wrap">
+        <ion-item class="w-auto">
+          <ion-radio value="0" mode="md" labelPlacement="end">S/</ion-radio>
+        </ion-item>
+        <!-- <ion-item class="w-auto">
+          <ion-radio value="1" mode="md" labelPlacement="end">$</ion-radio>
+        </ion-item> -->
+      </ion-radio-group>
+    </div>
+    <div class="cont-detalleP plus">
+      <div class="total-bg rounded p-1 medios-pag" (click)="toggleExpand()">
+        <span class="title-secon !text-sm">Información del pago</span>
+        <span class="px-1"><fa-icon [icon]="['fas', isExpanded ? 'chevron-up' : 'chevron-down']" class="text-sm"></fa-icon>  </span>
+      </div>
+      <div *ngIf="isExpanded" class="prod !p-2 flex-col">
+        <span class="title-secon !text-xs">Método de pago:</span>
+        <div *ngFor="let pago of pagoList" class="medios-pag">
+          <span class="flex-none" [ngClass]="{
+              'text-primary': pago.salepayment_method === PAYMENT_METHODS.TIPO_PAGO_EFECTIVO,
+              'text-text-85': pago.salepayment_method === 'normal',
+              'text-[#363636]': pago.salepayment_method === 'descuento'
+            }">
+            {{ PAYMENT_METHODS_LABELS[pago.salepayment_method] }} {{ pago.salepayment_tip == SI ? '(Propina)' : '' }}  {{ pago?.card ? '(' + pago?.card?.card_name + ')' : '' }}
+          </span>
+          <div class="contenidodepago" [ngClass]="{ '!border-primary': pago.salepayment_method === PAYMENT_METHODS.TIPO_PAGO_EFECTIVO}"></div>
+          <span class="flex-none" [ngClass]="{
+              'text-text-65': pago.salepayment_method === PAYMENT_METHODS.TIPO_PAGO_EFECTIVO,
+              'text-[#4F4F4F]': pago.salepayment_method === 'normal',
+              'text-danger': pago.salepayment_method === 'descuento'
+            }">
+           {{ pago.salepayment_amount | number : '1.2-2' }} 
+          </span>
+        </div>
+        <div class="medios-pag total-bg">
+          <span class="title-secon flex-none text-xs">TOTAL:</span>
+          <div class="contenidodepago"></div>
+          <span class="title-secon flex-none text-xs">S/ {{ obtenerCuentaTotal() | number: '1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="dflex bg-white w-full z-10 gap-2 pb-1 pt-2 sticky top-[150px]">
+      <div class="flex justify-between items-center">
+        <span class="text-sm">Agregar método de pago</span>
+        <ion-button (click)="modalingresarMonto()" style="min-height: 20px !important" fill="clear" class="underline !h-5 text-xs w-auto"><fa-icon [icon]="['fas','coin']" class="pr-1.5"></fa-icon>Ingresar propina</ion-button>
+      </div>
+      <div class="flex items-center w-full">
+        <div class="angle-left"(click)="scrollHorizontally('left')">
+          <fa-icon [icon]="['fas','chevron-left']" class=""></fa-icon>  
+        </div>
+        <div #scrollContainer class="w-full overflow-auto flex gap-2 no-scroll carousel">
+          <div class="card-metodo-pago w-full" *ngFor="let metodo of metodosdepago"  (click)="abrirModalMetodoPago(metodo)"
+          [ngClass]="{'border-primary bg-primary-5 text-primary': selectedMetodo === (metodo.valor === 'Dscto.' ? 'Descuento' : metodo.valor)}">
+            <div class="contenedoricon">
+              <img *ngIf="esImagen(metodo.valorAux)" [src]="'assets/img/' + metodo.valorAux + '.png'" width="21px" height="21px"/>
+              <fa-icon *ngIf="!esImagen(metodo.valorAux)" [icon]="[selectedMetodo === metodo.valor ? 'far' : 'fas', metodo.icon]"></fa-icon>
+            </div>
+            <span class="metodo-text" [ngClass]="{'!text-primary': selectedMetodo === (metodo.valor === 'Dscto.' ? 'Descuento' : metodo.valor)}">{{metodo.valor}}</span>
+          </div>
+        </div>
+        <div class="angle-left"(click)="scrollHorizontally('right')">
+          <fa-icon [icon]="['fas','chevron-right']" class=""></fa-icon>  
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <app-emptys class="h-full w-full" *ngIf="pagoList.length === 0"
+      imageSrc="assets/img/empty-metodos-pago.png"
+      title="Ingresa un método de pago"
+      text="Los detalles de tu pago se visualizarán en esta ventana">
+    </app-emptys>
+
+    <!-- Pagos -->
+    <div class="dflex w-full gap-2" *ngIf="pagoList.length > 0">
+      <div *ngFor="let pago of pagoList; let i = index" class="card-contenedor-del-pago">
+        <div class="flex gap-2">
+          <div class="w-8 items-center flex">
+            <fa-icon *ngIf="!esImagenPago(pago.salepayment_method)" [icon]="PAYMENT_METHODS_ICONS[pago.salepayment_method]" class="text-lg" [ngClass]="{
+              'text-warning': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'warning',
+              'text-primary': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'primary'
+            }"></fa-icon>
+            <img *ngIf="esImagenPago(pago.salepayment_method)" [src]="'/assets/img/' + PAYMENT_METHODS_LABELS[pago.salepayment_method] + '.png'" width="34px" height="34px">
+          </div>
+          <div class="flex flex-col">
+            <div class="flex gap-2">
+              <span class="text-xs font-bold whitespace-nowrap" [ngClass]="{
+                'text-warning': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'warning',
+                'text-primary': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'primary',
+                'text-[#780C8B]': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'yape'
+              }">S/ {{ pago.salepayment_amount | number : '1.2-2' }} </span>
+              <!-- <span *ngIf="pago.salepayment_method === PAYMENT_METHODS.TIPO_PAGO_YAPE" class="text-xxs text-text-45 line-through">S/ {{ pago.salepayment_amount | number : '1.2-2' }}</span> -->
+            </div>
+            <span class="text-xxs" [ngClass]="{
+              'text-warning': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'warning',
+              'text-primary': PAYMENT_METHODS_COLORS[pago.salepayment_method] === 'primary'
+            }">{{ PAYMENT_METHODS_LABELS[pago.salepayment_method] }} {{ pago.salepayment_tip == SI ? '(Propina)' : '' }} {{ pago?.card ? '(' + pago?.card?.card_name + ')' : '' }}
+          </span>
+          </div>
+        </div>
+        <ion-button color="danger" fill="clear" class="!w-8 !h-8 text-danger flex-none" style="min-height: 32px !important" (click)="eliminarPago(i)">
+          <fa-icon [icon]="['fal','trash-can']" class="text-base"></fa-icon>
+        </ion-button>
+      </div>      
+    </div>
+  </div>
+</ion-content>
+<ion-footer [translucent]="true">
+  <ion-toolbar>
+    <div class="px-4 flex">
+      <!-- COLOCAR EL DISABLED CUANDO NO HAYA NINGUN METODO DE PAGO INGRESADO -->
+      <!-- [disabled]="!botonFinalizarHabilitado" -->
+      <ion-button mode="md" (click)="finalizarPago()">
+        <fa-icon [icon]="['fas','circle-check']" class="pr-1.5"></fa-icon>Finalizar Pago</ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
+<app-loading *ngIf="cargaInicial"></app-loading>

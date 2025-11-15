@@ -1,0 +1,61 @@
+<div class="modal-content pb-0 gap-[18px]">
+  <span class="title-modal">Registro nuevo cliente</span>
+  <!-- <div class="flex flex-col gap-1">
+    <span class="text-xs">Tipo de documento</span>
+    <div class="flex">
+      <div class="search relative !border-r-0 !rounded-tr-none !rounded-br-none">
+        <div class="w-9 h-9 absolute top-px left-px flex justify-center items-center"><fa-icon [icon]="['far','search']" class="text-primary text-xs"></fa-icon></div>
+        <ion-input fill="outline" style="--padding-start: 24px;" placeholder="00000000000"></ion-input>
+      </div>
+      <div class="select w-[25%] rounded-none rounded-r !font-medium relative inline-block">
+        <ion-select class="select-c !font-normal text-text-85" interface="action-sheet" mode="ios" cancelText="Cancelar"
+        [value]="selectedItem" (ionChange)="selectItem($event)">
+          <ion-select-option 
+            *ngFor="let item of items" 
+            [value]="item.valor">
+            {{ item.valor }}
+          </ion-select-option>
+        </ion-select>
+        <ion-icon name="chevron-down-outline" class="custom-icon right-1"></ion-icon>
+      </div>
+    </div>
+  </div> -->
+  <div class="flex flex-col gap-1"*ngIf="selectedItem !== 'RUC'">
+    <span class="text-xs">Nombre</span>
+    <div class="search px-3">
+      <ion-input fill="outline" type="text" mode="ios" placeholder="Ingresa un nombre" [(ngModel)]="customer.customer_name"></ion-input>
+    </div>
+  </div>
+  <!-- <div class="flex flex-col gap-1" *ngIf="selectedItem === 'RUC'">
+    <span class="text-xs">Razón Social</span>
+    <div class="search px-3">
+      <ion-input fill="outline" type="text" mode="ios" placeholder="Ingresa una razón social"></ion-input>
+    </div>
+  </div> -->
+
+   <div class="flex flex-col gap-1">
+    <span class="text-xs">
+      {{typeCustomer == TIPO_DOCUMENTO_DNI ? 'DNI' : 'RUC'}}
+    </span>
+    <div class="search px-3">
+      <ion-input fill="outline" type="text" mode="ios" [placeholder]="'Ingresa un ' +(typeCustomer == TIPO_DOCUMENTO_DNI ? 'dni' : 'ruc')" [(ngModel)]="customer.customer_numberdocument"></ion-input>
+    </div>
+  </div>
+  <div class="flex flex-col gap-1">
+    <span class="text-xs">Celular</span>
+    <div class="search px-3">
+      <ion-input fill="outline" type="number" mode="md" inputmode="numeric" pattern="[0-9]*" placeholder="Ingresa un número de teléfono"
+      style="--padding-start: 0px !important; --padding-end: 0px !important; --border-width: 0px !important;" [(ngModel)]="customer.customer_phone"></ion-input>
+    </div>
+  </div>
+  <div class="flex flex-col gap-1">
+    <span class="text-xs">Email</span>
+    <div class="search px-3">
+      <ion-input fill="outline" type="email" mode="ios" placeholder="Ingresa un correo electónico" [(ngModel)]="customer.customer_email"></ion-input>
+    </div>
+  </div>
+  <div class="button1 gap-2">
+    <ion-button (click)="closeModal()" fill="outline" class="text-text-85" style="--border-color: #c7c7c7;--background-activated: white;">Cancelar</ion-button>
+    <ion-button (click)="registroexitoso()">Guardar</ion-button>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<ion-content [fullscreen]="true">
+  <div class="product-content p-4">
+    <div class="flex items-center gap-2 w-full">
+      <span class="left-buscador" (click)="onBackClick()">
+        <fa-icon [icon]="['fas','angle-left']" class="text-xl"></fa-icon>
+      </span>
+      <div class="search">
+        <ion-input class="input" type="text" placeholder="Buscar" 
+          (ionInput)="onSearchChange($event)" autofocus=""></ion-input>
+      </div>
+    </div>
+    
+    <span class="text-sm font-semibold text-text-65">
+      {{ searchText ? 'Resultados para: ' + searchText : 'Buscar productos' }}
+    </span>
+    
+    <div class="dflex conteiner-prod">
+
+      <div class="content-categorias1" *ngIf="filteredResults && filteredResults.length > 0">
+        <div class="categorias1 border-b-cat" *ngFor="let item of filteredResults" (click)="handleItemClick(item)">
+          <img *ngIf="item.product_urlimage" [src]="item.product_urlimage" width="46px" height="42px" class="img1" alt="{{ item.product_name }}">
+          <div class="prod1 w-full gap-0">
+            <span class="title-sub text-left font-medium !text-sm">{{ item.product_name }}</span>
+            <span class="text-[10px] text-[#646464]">
+              {{ item.category_txt}}
+            </span>
+          </div>
+          <span class="precio-cont1 flex-none">{{ item.product_price | number : '1.2-2'}}</span>
+        </div>
+      </div>
+      
+      <!-- ESTE EMPTY DEBE SALIR CUANDO NO SE ENCUENTRAN RESULTADOS -->
+      <app-emptys class="h-full w-full" *ngIf="searchText && (!filteredResults || filteredResults.length === 0)"
+        imageSrc="assets/img/empty.png"
+        title="No se encontraron productos"
+        text="Verifica tu búsqueda e intenta con otro término o revisa la disponibilidad de los productos.">
+      </app-emptys>
+    </div>
+  </div>
+</ion-content>

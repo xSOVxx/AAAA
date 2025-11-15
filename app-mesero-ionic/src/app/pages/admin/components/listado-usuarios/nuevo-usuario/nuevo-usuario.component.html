@@ -1,0 +1,51 @@
+<div class="flex flex-col pt-5 px-4 gap-4 h-full overflow-auto">
+  <div class="flex justify-between items-center pb-2 border-b">
+    <div class="flex items-center gap-1">
+      <fa-icon [icon]="['fal','plus-circle']" class="text-xl text-primary"></fa-icon>
+      <span class="font-montserrat text-2xl font-bold">
+        {{ editando ? 'Editar' : 'Crear' }} Usuario
+      </span>
+    </div>
+    <div class="cursor-pointer" (click)="closeModal()">
+      <fa-icon [icon]="['fal','xmark']" class="text-xl text-primary"></fa-icon>
+    </div>
+  </div>
+  <div class="flex gap-3 overflow-auto h-full flex-col">
+    <div class="flex gap-2 w-full">
+      <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Nombre del Usuario</span>
+        <ion-input fill="outline" placeholder="Ejm: Usuario 1"  [(ngModel)]="usuario.user_name"  ></ion-input>
+      </div>
+      <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Rol</span>
+        <ion-select fill="outline" interface="popover" value="ADMIN" class="w-full custom-select relative" [(ngModel)]="usuario.user_rol">
+          <ion-icon slot="end" name="chevron-down-outline" class="custom-chevron"></ion-icon>
+          <ion-select-option [value]="ROLES.USUARIO_ADMIN">ADMIN</ion-select-option>
+          <ion-select-option [value]="ROLES.USUARIO_MOZO">MESERO</ion-select-option>
+          <ion-select-option [value]="ROLES.USUARIO_COCINERO">COCINERO</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+    <div class="flex gap-2 w-full pb-5">
+      <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Correo del Cliente</span>
+          <ion-input type="email" fill="outline" placeholder="Ejm: example@gmail" [(ngModel)]="usuario.user_email" ></ion-input>
+        </div>
+      <div class="flex flex-col gap-1.5 w-full">
+       <span class="text-sm">Contraseña del cliente</span>
+       <ion-input fill="outline" placeholder="Ejm: **********" [(ngModel)]="usuario.user_password"></ion-input>
+     </div>
+    </div>
+  </div>
+
+</div>
+<div class="flex flex-none h-16 mt-4 border-t cursor-pointer">
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="closeModal()">
+    <fa-icon [icon]="['far','xmark-circle']" class="text-xl"></fa-icon>
+    <span class="font-medium text-xs">Cancelar</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col gap-1.5 bg-primary" (click)="crearEditarUsuario()">
+    <fa-icon [icon]="['fas','save']" class="text-xl text-white"></fa-icon>
+    <span class="font-medium text-xs text-white">Guardar cambios</span>
+  </div>
+</div>

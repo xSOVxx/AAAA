@@ -1,0 +1,52 @@
+<div class="flex flex-col pt-5 px-4 gap-4 h-full overflow-auto">
+  <div class="flex justify-between items-center pb-2 border-b">
+    <div class="flex items-center gap-1">
+      <fa-icon [icon]="['fal','plus-circle']" class="text-xl text-primary"></fa-icon>
+      <span class="font-montserrat text-2xl font-bold">
+
+        {{editando ? 'Editar' : 'Crear'}} {{subcategoria ? 'subcategoria' : 'categoria'}}
+
+      </span>
+    </div>
+    <div class="cursor-pointer" (click)="closeModal()">
+      <fa-icon [icon]="['fal','xmark']" class="text-xl text-primary"></fa-icon>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 overflow-auto h-full">
+    <div class="w-full flex flex-col gap-2">
+      <span class="text-base">Nombre de la categoria</span>
+      <ion-input fill="outline" placeholder="Ejm: Terraza" [(ngModel)]="categoria.category_name" ></ion-input>
+    </div>
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <fa-icon [icon]="['fal','cloud-arrow-up']" class="text-xs"></fa-icon>
+        <span class="font-bold text-sm">Sube una imagen</span>
+      </div>
+      <div class="px-4 py-2 bg-Background-light rounded-lg flex items-center gap-2">
+        <fa-icon [icon]="['fal','circle-info']" class="text-xxs text-text-65"></fa-icon>
+        <span class="text-xs text-text-65">Esta imagen se mostrará en todas las categorias y subcategorias; por lo que recomendamos usar una resolución de 800 x 420 px</span>
+      </div>
+      <div class="w-96 h-52 bg-primary-5 flex flex-col justify-center items-center mx-auto rounded-lg border border-dashed border-text-10 text-[#8C93AB] cursor-pointer"
+      *ngIf="!categoria.category_urlimage" (click)="tomarImagen()">
+        <fa-icon [icon]="['fal','cloud-arrow-up']" class="text-3xl"></fa-icon>
+        <div class="flex flex-col">
+          <span class="text-xs font-bold text-center text-text-45">Da clic para subir una imagen</span>
+          <span class="text-xs text-center text-text-45">JPG o PNG (800 x 420 px)</span>
+        </div>
+      </div>
+      <div class="w-96 h-52 mx-auto" (click)="tomarImagen()" *ngIf="categoria.category_urlimage">
+          <img [src]="categoria.category_urlimage" alt="" class="w-full h-full object-cover mx-auto rounded-lg border border-dashed border-text-10 text-[#8C93AB] cursor-pointer">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="flex flex-none h-16 mt-4 border-t cursor-pointer">
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="closeModal()">
+    <fa-icon [icon]="['far','xmark-circle']" class="text-xl"></fa-icon>
+    <span class="font-medium text-xs">Cancelar</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col gap-1.5 bg-primary" (click)="guardarCategoria()">
+    <fa-icon [icon]="['fas','save']" class="text-xl text-white"></fa-icon>
+    <span class="font-medium text-xs text-white">Guardar cambios</span>
+  </div>
+</div>

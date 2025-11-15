@@ -1,0 +1,74 @@
+ion-content {
+    --padding-top: calc(var(--ion-safe-area-top));
+    --padding-bottom: calc(var(--ion-safe-area-bottom));
+}
+
+.cont-detalleP{
+    padding-top: 28px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #C7C7C7;
+}
+.mesa-c{
+    width: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+.plus{
+    border: none !important;
+    gap: 8px;
+    padding: 0px !important;
+}
+.prod{
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    border: 1px solid #C7C7C7;
+    border-radius: 5px;
+    padding: 6px 8px 6px 8px;
+}
+.detalle-pago{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    width: 100%;
+}
+.medios-pag{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: normal;
+}
+.total-bg{
+    background-color: #ECF4FF;
+    border-radius: 100px;
+    padding: 4px 8px 4px 8px;
+}
+.text-num{
+    font-weight: 400;
+    color: #878787;
+    font-size: 12px;
+}
+.contenidodepago{
+    width: 100%;
+    border-bottom: 1px solid #363636;
+    border-style: dashed;
+    height: 8px;
+}
+.division-cuentas{
+    display: flex;
+    justify-content: space-between;
+    padding: 4px;
+    align-items: center;
+    background-color: #F5F7FC;
+    border-radius: 4px;
+
+}

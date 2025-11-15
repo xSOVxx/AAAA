@@ -1,0 +1,15 @@
+<div class="cont-efect">
+  <div class="efectivo tarjetas" *ngFor="let tarjeta of tarjetas; let i = index"
+  [ngClass]="{'border-primary bg-[#ECF4FF]': selectedIndex === i}" 
+  (click)="seleccionarTarjeta(i)">
+    <img [src]="tarjeta.src" 
+      [alt]="tarjeta.alt"
+      width="50.5px" 
+      height="25px" 
+      class="img-t">
+  </div>
+</div>
+<!-- <div class="cont-efect py-2">
+  <span class="px-1"><fa-icon [icon]="['far','angle-left']" class="text-primary text-xs"></fa-icon></span>
+  <span class="px-1"><fa-icon [icon]="['far','angle-right']" class="text-primary text-xs"></fa-icon></span>
+</div> -->

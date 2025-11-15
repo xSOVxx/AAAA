@@ -1,0 +1,21 @@
+<!-- <div class="contenedorprinc no-scroll">
+    <div class="botons" 
+      [ngClass]="{ 'border-b-2 border-[#3B82F6] text-[#3B82F6]': selectedItem === item.valor }"
+      (click)="selectItem(item.valor)" 
+      *ngFor="let item of items">
+      {{ item.valor }}
+    </div>
+  </div> -->
+<div class="select !font-medium relative inline-block">
+  <!-- {{selectedItem |json}} -->
+  <ion-select class="!text-primary select-c" cancelText="Cancelar" interface="action-sheet" mode="ios" [(ngModel)]="selectedItem" [compareWith]="compareOptions" (ionChange)="selectItem($event)">
+    <ion-select-option 
+      *ngFor="let item of items" 
+      [value]="item">
+      {{ item.lounge_name }}
+    </ion-select-option>
+  </ion-select>
+  <ion-icon name="chevron-down-outline" class="custom-icon"></ion-icon>
+</div>
+
+

@@ -1,0 +1,54 @@
+<div class="chat-c">
+  <div *ngIf="chatExpandido" class="bg-black opacity-40 fixed h-full w-full" (click)="toggleContenido()"></div>
+  <div class="chat overflow-auto">
+    <div class="content-desp" (click)="toggleContenido()">
+      <fa-icon [icon]="['fas', chatExpandido ? 'angle-down' : 'angle-up']" class="text-lg"></fa-icon>
+    </div>
+    <div class="content-chat">
+      <div class="chat-soporte-contraido" (click)="toggleContenido()">
+        <span class="w-5"></span>
+        <span class="soporte" *ngIf="chatExpandido || mostrarSoporte">
+          Chat con soporte
+        </span>
+        <div class="contenedor-notificacion" *ngIf="!mostrarSoporte && !chatExpandido">
+          <span class="notificaciones">1</span>
+          <span class="text-primary animate-text">Mensajes de soporte</span>
+        </div>
+        <span (click)="eliminarChat()" class="z-50">
+          <fa-icon [icon]="['fas','xmark-circle']" class="text-lg text-primary"></fa-icon>
+        </span>
+      </div>
+      <div class="dflex h-full gap-2.5 overflow-auto" *ngIf="chatExpandido">
+        <div class="restaurant">
+          <div class="border-logo flex-none">
+            <img src="assets/img/logoresta.png" width="21px" height="19px" alt="">
+            <fa-icon [icon]="['fas','circle']" class="conectado"></fa-icon>
+          </div>
+          <div class="dflex gap-0 w-full">
+            <span class="text-sm font-semibold">Restaurant.pe</span>
+            <span class="flex gap-1 text-[10px] text-[#878787]">
+              <fa-icon [icon]="['fal','clock']"></fa-icon>
+              <span class="font-medium">Hace 1 min</span>
+            </span>
+          </div>
+        </div>
+        <div class="incidencia">
+          <fa-icon [icon]="['fal','info-circle']" class="text-[8px] leading-none"></fa-icon>
+          <span class="text-[10px] text-[#646464]">Incidencia #1568</span>
+        </div>
+        <div class="chats-cont overflow-auto">
+          <div class="chat1 self-end">
+            Este es un texto de prueba. Aquí irá el detalle de la incidencia que escribiste previamente...
+          </div>
+          <div class="chat1 self-start bg-[#878787]">
+            Hola, en un momento nos contactaremos contigo.
+          </div>
+        </div>
+        <div class="enviar-mesaj">
+          <ion-input style="min-height: 25px !important;" placeholder="Escriba su mensaje..." class="w-full"></ion-input>
+          <span><fa-icon [icon]="['fal','paper-plane-top']" class="text-xs text-primary"></fa-icon></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

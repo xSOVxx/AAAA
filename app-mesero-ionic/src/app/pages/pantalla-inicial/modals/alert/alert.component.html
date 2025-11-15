@@ -1,0 +1,45 @@
+<div class="alert-content">
+  <div class="close" *ngIf="mostrarClose" (click)="closeModal(false)"><fa-icon [icon]="['far','close']"></fa-icon></div>
+  <div class="contenido-alert">
+    <div class="alerta" *ngIf="!mostrarVentaex"
+      [ngClass]="{
+        'border-[#F47C7C] text-[#F16060]': type === 'delete',
+        'border-[#9AD791] text-[#83CE78]': type === 'success',
+        'border-[#2196F3] text-[#2196F3]': type === 'info',
+        'border-[#FF9A62] text-[#FF9A62]': type === 'warning',
+        'border-danger text-danger': type === 'anular'
+      }">
+      <fa-icon class="text-[32px]" *ngIf="type == 'success'" [icon]="['fas', 'check']"></fa-icon>
+      <fa-icon class="text-[32px]" *ngIf="type == 'delete'" [icon]="['fas', 'trash-alt']"></fa-icon>
+      <fa-icon class="text-[32px]" *ngIf="type == 'info'" [icon]="['fas', 'exclamation']"></fa-icon>
+      <fa-icon class="text-[32px]" *ngIf="type == 'warning'" [icon]="['fas', 'triangle-exclamation']"></fa-icon>
+      <fa-icon class="text-[32px]" *ngIf="type == 'anular'" [icon]="['fas', 'xmark']"></fa-icon>
+    </div>
+    <div class="alerta border-0" *ngIf="mostrarVentaex">
+      <fa-icon class="text-[80px] text-primary" *ngIf="type == 'ventaexi'" [icon]="['far', 'envelope-circle-check']"></fa-icon>
+    </div>
+    <div class="text-alert">
+      <span class="title text-center text-black w-[95%]">{{ title }}</span>
+      <span *ngIf="mostrarMessage" class="text text-black">{{ message }}</span>
+    </div>
+    <div class="button" *ngIf="mostrarDelete">
+      <ion-button *ngIf="mostrarCancelar" (click)="closeModal(false)" fill="outline" style="--color: #363636; --border-color:#C7C7C7 !important;--background-activated: #C7C7C7 !important;">{{ cancelText }}</ion-button>
+      <ion-button (click)="closeModal(true)" fill="outline" class="text-danger" style="--background: #FFF5F5 !important; --border-color:#EF4444 !important;--background-activated: #FFF5F5 !important;">
+        <fa-icon [icon]="['fas','circle-x']" class="leading-none pr-2"></fa-icon>{{ confirmText }}</ion-button>
+    </div>
+    <div class="button justify-center" *ngIf="mostrarSuccess">
+      <ion-button *ngIf="mostrarCancelar" (click)="closeModal(false)" fill="outline" class="w-[70%]" style="--color: #363636 !important">
+        {{ cancelText }}</ion-button>
+      <ion-button (click)="closeModal(true)" class="w-[70%]" fill="solid">{{ confirmText }}</ion-button>
+    </div>
+    <div class="button" *ngIf="mostrarWarning">
+      <ion-button *ngIf="mostrarCancelar" (click)="closeModal(false)" fill="outline" style="--color: #363636; --border-color:#C7C7C7 !important;--background-activated: #C7C7C7 !important;">{{ cancelText }}</ion-button>
+      <ion-button (click)="closeModal(true)" fill="outline" class="text-[#FF9A62]" style="--background: #FFF3EC !important; --border-color:#FF9A62 !important; --background-activated: #FFF3EC !important;">
+        {{ confirmText }}</ion-button>
+    </div>
+    <!-- <div class="button" *ngIf="false">
+      <ion-button *ngIf="mostrarCancelar" (click)="closeModal(false)" fill="outline" style="--color: #363636; --border-color:#C7C7C7 !important;--background-activated: #C7C7C7 !important;">{{ cancelText }}</ion-button>
+      <ion-button (click)="closeModal(true)" fill="solid">{{ confirmText }}</ion-button>
+    </div> -->
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<!-- <ion-header [translucent]="true">
+  <ion-toolbar class="sidebar-p" style="--min-height: 80px !important;">
+    <app-sidebar sidebar (searchEvent)="onSearch($event)"></app-sidebar>
+  </ion-toolbar>
+</ion-header> -->
+
+<ng-container *ngIf="{
+  salonList : salonList$ | async ,
+  salonListLoading : salonListLoading$ | async ,
+  mesaList : mesaList$ | async ,
+  mesaListLoading : mesaListLoading$ | async ,
+  salonSelected : salonSelected$ | async 
+} as vm">
+
+  <ion-content [fullscreen]="true" >
+    <app-sidebar [ispantallainicial]="false" sidebar (searchEvent)="onSearch($event)" (clearSearch)="ClearSearch()" (refreshEvent)="loadSalones()"></app-sidebar>
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <div class="select-salon">
+        <span class="text-xs">Selecciona un salón</span>
+        <div class="content-salon">
+          <app-nav-carrusel class="w-full" [items]="vm.salonList" (tabChanged)="onSelectSalon($event)" [selectedItem]="salonSelected"></app-nav-carrusel>
+          <div (click)="openSelect()" class="select1-f">
+            <fa-icon [icon]="selectedFormat.icon " class="text-lg"></fa-icon>
+            <span class="text-primary">
+              <fa-icon [icon]="['fas','angle-down']" class="text-sm"></fa-icon>
+            </span>
+          </div>
+          <!-- ion-select oculto -->
+          <ion-select #selectElem interface="action-sheet" mode="ios" cancelText="Cancelar" (ionChange)="closeModal($event)" [value]="selectedFormat" 
+          [compareWith]="compareOptions" style="display: none;">
+          <ion-select-option *ngFor="let item of options" [value]="item">
+            {{ item.valor }}
+          </ion-select-option>
+        </ion-select>
+        </div>
+      </div>
+      <app-loading *ngIf="vm.salonListLoading  ||  vm.mesaListLoading"></app-loading>
+      <ng-container *ngIf="hasResults && (!vm.salonListLoading  ||  !vm.mesaListLoading)">
+        <!-- ESTE SE VERA PRIMERO -->
+        <div class="h-full flex-col w-full overflow-auto">
+          <div class="sub-content md:gap-4 no-scroll" *ngIf="selectedFormat.valor === 'Lista'">
+            <div class="content-mesas md:h-[74px]" *ngFor="let mesa of getFilteredMesas()" (click)="seleccionarMesa(mesa)"  [ngClass]="getEstadoClase(mesa.tablee_state, mesa)">
+              <div class="mesas">
+                <div class="flex gap-1 items-center w-[50%]">
+                  <fa-icon [icon]="['far','object-intersect']" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)"  *ngIf="mesaPrincipal && mesa.tablee_name === mesaPrincipal.tablee_name" class="text-[10px] text-adi"></fa-icon>
+                  <span class="title md:text-lg !border-none" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)">
+                    {{ mesa.tablee_name }}</span>
+                  <div class="text-corto" *ngIf="mesaPrincipal && mesa.tablee_name === mesaPrincipal.tablee_name">
+                    <span class="title-mesasU border-none" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)"  *ngFor="let secundaria of mesasSecundarias">
+                      {{secundaria.valor}}
+                    </span>
+                  </div>
+                </div>
+                <span class="mesero flex-none">
+                  <fa-icon class="text-[8px]" [icon]="['fas','user']"></fa-icon>
+                  {{mesa?.cliente?.customer_name ? mesa?.cliente?.customer_name : 'Sin Asignar' }}
+                </span>
+              </div>
+              <div class="mesas">
+                <div class="flex items-center gap-2">
+                  <span class="pedidos">{{mesa.tablee_numberorders*1}} pedidos</span>
+                  <span class="mesero">
+                    <fa-icon class="text-[8px]" [icon]="['fas','clock']"></fa-icon> {{ mesa.tablee_datefilled | timeElapsed }}
+                  </span>
+                </div>
+                <span class="mesero flex-none">
+                  <img src="assets/img/user-mesa.png" alt="" class="w-2.5 h-2.5 md:w-3" width="10" height="10">
+                  {{mesa?.mozo  ? mesa?.mozo?.user_name : 'Sin Asignar' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-content1 md:grid-cols-5 no-scroll" *ngIf="selectedFormat.valor === 'Columna'">
+            <div class="content-mesas1 md:h-[120px]" *ngFor="let mesa of getFilteredMesas()" 
+            (click)="seleccionarMesa(mesa)" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)">
+            <div class="mesas gap-1.5">
+              <div class="mesas-uni w-0">
+                <div class="flex gap-1 items-center">
+                  <fa-icon [icon]="['far','object-intersect']" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)"  *ngIf="mesaPrincipal && mesa.tablee_name === mesaPrincipal.tablee_name" class="text-[10px] text-adi"></fa-icon>
+                  <span class="title text-adi" style="line-height: 16px !important;" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)">
+                    {{ mesa.tablee_name }}</span>
+                </div>
+                <div class="text-corto !w-[92px]" *ngIf="mesaPrincipal && mesa.tablee_name === mesaPrincipal.tablee_name">
+                  <span class="title-mesasU border-none" [ngClass]="getEstadoClase(mesa.tablee_state, mesa)" *ngFor="let secundaria of mesasSecundarias">
+                    {{secundaria.tablee_name}}
+                  </span>
+                </div>
+              </div>
+              
+              <div class="flex gap-1.5 items-center">
+                <div class="mesas flex-none gap-1 !w-auto flex-col">
+                  <span class="pedidos">
+                    {{ mesa.tablee_numberorders*1 }} pedidos
+                  </span>
+                  <span class="mesero" *ngIf="mesa.tablee_datefilled">
+                    <fa-icon class="text-[8px]" [icon]="['fas','clock']"></fa-icon> {{ mesa.tablee_datefilled | timeElapsed }}
+                  </span>
+                </div>
+                <!-- <fa-icon *ngIf="mesa.tablee_state === '2'" class="text-primary text-xs" [icon]="['fas','file-invoice-dollar']"></fa-icon> -->
+              </div>
+            </div>
+            <div class="dflex">
+              <span class="mesero text-corto w-[90%]">
+                <fa-icon class="text-[8px] pr-0.5" [icon]="['fas','user']"></fa-icon>
+                {{mesa?.cliente?.customer_name ? mesa?.cliente?.customer_name : 'Sin Asignar' }}
+              </span>
+              <div class="mesero">
+                <img src="assets/img/user-mesa.png" alt="" class="w-2.5 h-2.5 md:w-3 pr-0.5" width="10" height="10">
+                <span class="text-corto w-[90%] leading-none">
+                  {{mesa?.mozo  ? mesa?.mozo?.user_name : 'Sin Asignar' }}
+                </span>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- ESTE EMPTY DEBE SALIR CUANDO NO SE ENCUENTRAN RESULTADOS -->
+      <app-emptys class="h-full w-full" *ngIf="!vm.mesaListLoading && (!vm.mesaList || !vm.mesaList.length)"
+        imageSrc="assets/img/empty.png"
+        title="No se encontraron mesas"
+        text="Verifica que el número o nombre ingresado sea correcto.">
+      </app-emptys>
+    </div> 
+    <!-- <app-chat-soporte *ngIf="(mostrarChat && !mostrarDividir) && !isLoading" class="app-chat"></app-chat-soporte> -->
+  </ion-content>
+
+</ng-container>
+

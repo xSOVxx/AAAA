@@ -1,0 +1,120 @@
+<div class="contenedorsidebar" id="main-content" *ngIf="!busqueda">
+  <ion-menu-toggle *ngIf="!ispantallainicial">
+    <ion-button fill="clear" class="!w-10">
+      <fa-icon class="text-xl text-primary" [icon]="['fal', 'bars']"></fa-icon>
+    </ion-button>
+  </ion-menu-toggle>
+  <span class="demo whitespace-normal md:text-xl w-full" [ngClass]="{'pl-5': ispantallainicial}"> Polleria</span>
+  <div class="contuser">
+    <!-- <div class="flex gap-5 items-center">
+      <span *ngIf="!ispantallacocina" (click)="togglebusqueda()">
+        <fa-icon [icon]="['fas','search']" class="text-base"></fa-icon>
+      </span>
+      <span (click)="activarCarga()">
+        <fa-icon [icon]="['fas','refresh']" class="text-base"></fa-icon>
+      </span>
+      <ion-button *ngIf="ispantallainicial" fill="clear" class="w-fit" (click)="presentPopover($event)">
+        <fa-icon class="text-xl text-primary" [icon]="['fal', 'ellipsis-vertical']"></fa-icon>
+      </ion-button>
+      <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" [dismissOnSelect]="true">
+      <ng-template>
+        <ion-content class="ion-padding">
+          <div class="flex items-center gap-2 py-2" (click)="cerrarSesion()">
+            <ion-item [button]="true" [detail]="false">
+              <fa-icon [icon]="['fal', 'right-from-bracket']" class="text-xs text-left text-danger pr-1.5"></fa-icon> 
+              <span class="text-sm text-danger">Cerrar sesión</span>
+            </ion-item>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+    </div> -->
+    <!-- <div class="flex items-center gap-1">
+      <fa-icon [icon]="['fas','circle']" class="text-xs !leading-none text-[#6DC560]"></fa-icon>
+      <span class="user">En línea</span>
+    </div> -->
+    <!-- ESTE DIV SALDRA CUANDO ESTE SIN INTENERT -->
+    <!-- <div class="flex items-center gap-1" *ngIf="false">
+      <fa-icon [icon]="['fas','circle']" class="text-xs !leading-none text-[#EF4444]"></fa-icon>
+      <span class="user">Desconectado</span>
+    </div> -->
+  </div>
+</div>
+<!-- <div class="contenedorsidebar pl-4 !gap-4" *ngIf="busqueda">
+  <span class="icon1" (click)="togglebusqueda()"><fa-icon [icon]="['fas','angle-left']"></fa-icon></span>
+  <div class="search">
+    <ion-input class="input" type="text" placeholder="Buscar mesa" (ionInput)="onInputChange($event)"></ion-input> 
+    <ion-searchbar style="border-width: 0px !important; height: 34px !important" placeholder="Buscar mesa"></ion-searchbar>
+  </div>
+</div> -->
+<ion-menu #menu contentId="main-content" swipeGesture="false" style="--width: 263px;">
+  <ion-content>
+    <div class="dflex h-full">
+      <div class="w-full relative">
+        <img src="assets/img/fondo_sidebar.png" height="280" class="fondo-img absolute" alt="">
+        <div class="content-contact justify-between z-50 relative">
+          <div class="restaur">
+            <!-- <img src="assets/img/logo.png" width="128px" height="21px"  alt=""> -->
+            <span></span>
+            <ion-button class="w-[25px] !min-h-[25px] !h-[25px]" fill="clear" (click)="closeMenu()">
+              <fa-icon class="text-2xl text-white" [icon]="['fas', 'chevron-circle-left']"></fa-icon>
+            </ion-button>
+          </div>
+          <div class="content-contact adicion">
+            <div class="dflex gap-2.5 items-center">
+              <div class="fondo-user">
+                <img src="assets/img/no-user.png" height="53" width="55" alt="">
+              </div>
+              <div class="dflex gap-0.5 text-center">
+                <span class="text-xs text-white font-bold">{{usuarioLogeado.user_name}}</span>
+                <span class="text-[10px] text-white">{{rolToString(usuarioLogeado.user_rol)}}</span>
+              </div>
+            </div>
+            <div class="dflex text-center">
+              <span class="text-[8px] text-white font-bold">
+                <fa-icon class="text-white pr-1" [icon]="['fas', 'envelope']"></fa-icon> CORREO:</span>
+              <span class="text-xs text-white">{{usuarioLogeado.user_email}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dflex gap-4 h-full w-full">
+        <div class="dflex h-full px-4">
+          <ion-list class="w-full h-full">
+            <!-- <ion-item (click)="closeMenu('/admin/dashboard')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/dashboard')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','chart-line-up-down']" class="text-xs pr-1.5"></fa-icon>dashboard</a>
+            </ion-item> -->
+            <ion-item (click)="closeMenu('/admin/listado-salones-mesas')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/listado-salones-mesas')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','store']" class="text-xs pr-1.5"></fa-icon>Salones y mesas</a>
+            </ion-item>
+            <ion-item (click)="closeMenu('/admin/listado-categorias-productos')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/listado-categorias-productos')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','plate-utensils']" class="text-xs pr-1.5"></fa-icon>Categorías y productos</a>
+            </ion-item>
+            <ion-item (click)="closeMenu('/admin/listado-clientes')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/listado-clientes')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','users']" class="text-xs pr-1.5"></fa-icon>Clientes</a>
+            </ion-item>
+            <ion-item (click)="closeMenu('/admin/listado-usuarios')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/listado-usuarios')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','user-circle']" class="text-xs pr-1.5"></fa-icon>Usuarios</a>
+            </ion-item>
+            <ion-item (click)="closeMenu('/admin/informe-ventas')" class="text-sm text-left mt-2 rounded-lg" [ngClass]="{'active': isActive('/admin/informe-ventas')}"
+              lines="none" routerLink="" *ngIf="usuarioLogeado && usuarioLogeado.user_rol == ROLES.USUARIO_ADMIN">
+              <a><fa-icon [icon]="['fal','receipt']" class="text-xs pr-1.5"></fa-icon>Informe de ventas</a>
+            </ion-item>          
+          </ion-list>
+        </div>
+        <ion-menu-toggle class="mx-auto w-[85%]" (click)="cerrarSesion(); cerrarSidebar();">
+          <div class="user-cont text-danger">
+            <fa-icon [icon]="['fal', 'right-from-bracket']" class="text-xs text-left"></fa-icon> 
+            <span class="text-sm text-danger">Cerrar sesión</span>
+          </div>
+        </ion-menu-toggle>
+        <div class="version-cont">versión 1.1.95</div>
+      </div>
+    </div>
+  </ion-content>
+</ion-menu>

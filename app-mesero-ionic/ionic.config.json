@@ -1,0 +1,7 @@
+{
+  "name": "LOGISTICA-MESERO",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,91 @@
+<ng-container>
+
+  <ion-content [fullscreen]="true" >
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <!-- <app-loading *ngIf="vm.categoriaListLoading"></app-loading> -->
+      <div class="sub-content gap-6 flex-col flex">
+        <div class="flex justify-between items-center pb-2 border-b border-text-5">
+          <div class="flex items-center gap-1.5">
+            <fa-icon [icon]="['far','chart-line-up-down']" class="text-xl"></fa-icon>
+            <span class="text-2xl font-bold font-montserrat">dashboard</span>
+          </div>
+          <div class="flex gap-2 items-center">
+            <div class="cumston w-36 flex-none">
+              <ion-datetime-button datetime="datetime"></ion-datetime-button>
+            </div>
+            -
+            <div class="cumston w-36 flex-none">
+              <ion-datetime-button datetime="datetime2"></ion-datetime-button>
+            </div>
+          </div>
+
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="border rounded-xl border-text-5 p-4 flex flex-col gap-2">
+            <span class="text-base text-text-3">Total de ventas</span>
+            <span class="text-3xl font-bold">$ 121212.21</span>
+          </div>
+          <div class="border rounded-xl border-text-5 p-4 flex flex-col gap-2">
+            <span class="text-base text-text-3">Total de clientes</span>
+            <span class="text-3xl font-bold">1212</span>
+          </div>
+          <div class="border rounded-xl border-text-5 p-4 flex flex-col gap-2">
+            <span class="text-base text-text-3">Total de ventas por dia</span>
+            <span class="text-3xl font-bold">$ 121212.21</span>
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+            <div class="w-full border rounded-xl border-text-5 p-4 flex flex-col gap-2 h-96">
+              <span class="font-semibold font-montserrat text-xl text-center w-full">Ventas totales</span>
+              
+            </div>
+            <div class="w-96 2xl:w-1/2 flex-none border rounded-xl border-text-5 p-4 h-96 overflow-auto gap-4 flex flex-col">
+              <div class="flex justify-between items-end pb-2 border-b border-text-5" *ngFor="let item of [1,2,3,4,5]">
+                <span class="text-xl"> <fa-icon [icon]="['far','money-bill']" class="text-lg pr-1.5"></fa-icon>Efectivo</span>
+                <span class="text-2xl font-bold">S/200000.00</span>
+              </div>
+
+            </div>
+        </div>
+        <div class="flex gap-4">
+            <div class="w-full border rounded-xl border-text-5 p-4 flex flex-col gap-2 h-96">
+              <span class="font-semibold font-montserrat text-xl text-center w-full">Hora con mejor atención</span>
+              
+            </div>
+            <div class="w-full border rounded-xl border-text-5 p-4 flex flex-col gap-2 h-96">
+              <span class="font-semibold font-montserrat text-xl text-center w-full">Ticket promedio por cliente</span>
+              
+            </div>
+        </div>
+        <div class="flex gap-4">
+            <div class="w-1/2 border rounded-xl border-text-5 p-4 flex flex-col gap-2 h-96">
+              <span class="font-semibold font-montserrat text-xl text-center w-full">Producto mas vendido</span>
+              
+            </div>
+            <div class="w-1/2 border rounded-xl border-text-5 p-4 h-96 overflow-auto gap-4 flex flex-col">
+              <div class="flex justify-between items-end pb-2 border-b border-text-5" *ngFor="let item of [1,2,3,4,5]">
+                <span class="text-xl"> <fa-icon [icon]="['far','plate-utensils']" class="text-lg pr-1.5"></fa-icon>Arroz chaufa</span>
+                <span class="text-2xl font-bold">S/2000.00</span>
+              </div>
+
+            </div>
+        </div>
+
+      </div>
+    </div>
+  </ion-content>
+
+</ng-container>
+
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime id="datetime" presentation="date" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+  </ng-template>
+</ion-modal>
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime id="datetime2" presentation="date" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+  </ng-template>
+</ion-modal>

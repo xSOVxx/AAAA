@@ -1,0 +1,79 @@
+
+ion-header {
+    --padding-top: calc(var(--ion-safe-area-top));
+}
+
+ion-footer {
+  --padding-bottom: calc(var(--ion-safe-area-bottom));
+}
+.selectortipodepago{
+  @apply flex justify-center items-center w-full rounded h-10 border border-text-10 text-xs;
+}
+.card-metodo-pago{
+  @apply flex flex-col justify-between items-center min-w-[55px] max-w-[80px] h-[55px] p-2 rounded-[5px] border border-text-5 ;
+  .contenedoricon{
+    @apply w-5 h-5 flex justify-center items-center text-primary text-base;
+  }
+}
+.card-contenedor-del-pago{
+  @apply border-b border-[#E4E4E4] w-full p-2 max-h-[50px] flex justify-between items-center;
+}
+
+.carousel {
+  scrollbar-width: none; // Oculta scrollbar en Firefox
+
+  &::-webkit-scrollbar {
+    display: none; // Oculta scrollbar en Chrome y Safari
+  }
+}
+
+.carousel-item {
+  @apply flex-shrink-0 w-32 h-20 bg-white rounded-lg shadow-md flex flex-col items-center justify-center transition-transform duration-300;
+}
+
+.carousel-button {
+  @apply w-12 h-12 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-gray-300 transition duration-300 cursor-pointer;
+}
+.angle-left{
+  @apply w-14 flex justify-center items-center text-xs text-primary;
+}
+.metodo-text{
+  font-size: 10px;
+  line-clamp: 2;
+  line-height: 12px;
+  color: #646464;
+}
+.cont-detalleP{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+.prod{
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid #C7C7C7;
+  border-radius: 5px;
+  padding: 6px 8px 6px 8px;
+}
+.medios-pag{
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: normal;
+}
+.contenidodepago{
+  width: 100%;
+  border-bottom: 1px solid #363636;
+  border-style: dashed;
+  height: 8px;
+}
+.total-bg{
+  background-color: #ECF4FF;
+  border-radius: 100px;
+  padding: 4px 8px 4px 8px;
+}

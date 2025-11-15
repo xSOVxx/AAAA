@@ -1,0 +1,18 @@
+<div class="modal-content h-[30%]">
+  <span class="title-modal">N° de personas</span>
+  <div class="flex justify-center h-full items-center w-full">
+    <div class="quantity-selector !h-10">
+      <div class="btn-minus w-9" (click)="decrease()">
+        <fa-icon [icon]="['fas','minus']"></fa-icon>
+      </div>
+      <div class="quantity-value w-12 text-xl">{{ quantity }}</div>
+      <div class="btn-plus w-9" (click)="increase()">
+        <fa-icon [icon]="['fas','plus']"></fa-icon>
+      </div>
+    </div>
+  </div>
+  <div class="button">
+    <ion-button (click)="closeModal()" fill="outline" style="--color: #363636; --border-color: #C7C7C7 !important; --background: #FAFCFE !important;">Cancelar</ion-button>
+    <ion-button fill="solid" (click)="confirmar()">Guardar</ion-button>
+  </div>
+</div>

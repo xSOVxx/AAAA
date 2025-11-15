@@ -1,0 +1,68 @@
+<ng-container *ngIf="{ 
+  userList: userList$ | async,
+  userListLoading: userListLoading$ | async
+} as vm">
+
+<ion-content [fullscreen]="true" >
+  <!-- <app-sidebar sidebar [ispantallacocina]="true" (refreshEvent)="obtenerUsuarios()"></app-sidebar> -->
+  <div class="content h-[90.4%] pt-4 no-scroll">
+    <app-loading *ngIf="vm.userListLoading"></app-loading>
+    <div class="sub-content gap-4 flex-col flex">
+      <div class="flex items-center pb-2 border-b border-text-5 gap-1.5">
+        <fa-icon [icon]="['fal','user-circle']" class="text-xl"></fa-icon>
+        <span class="text-2xl font-bold font-montserrat">Usuarios</span>
+      </div>
+      <div class="flex gap-4">
+        <ion-input (debounce)="200" fill="outline" placeholder="Buscar un usuario" [(ngModel)]="busqueda" (ngModelChange)="obtenerUsuarios(busqueda)" ></ion-input>
+        <ion-button class="w-fit" (click)="openModalnuevousuario()"><fa-icon [icon]="['fas','circle-plus']" class="text-xs pr-1.5"></fa-icon>Nuevo usuario</ion-button>
+      </div>
+      <div class="flex-grow flex flex-col gap-2 overflow-auto">
+        <table>
+          <tr class="bg-blues">
+            <th class="py-2 pl-2 text-left text-text-45 text-xs font-medium">Nombre</th>
+            <th class="text-text-45 text-xs font-medium">Rol</th>
+            <th class="text-text-45 text-xs font-medium">Correo</th>
+            <th class="text-text-45 text-xs font-medium">Estado</th>
+            <th class="text-text-45 text-xs font-medium">Acciones</th>
+          </tr>
+          <tr class="border-b" *ngFor="let user of vm.userList;let i = index">
+            <td class="text-sm text-left font-bold pl-2">{{user.user_name}}</td>
+            <td class="text-sm text-center">{{rolToString(user.user_rol)}}</td>
+            <td class="text-sm text-center">{{user.user_email}}</td>
+            <td class="text-sm text-center">
+              {{user.user_state == STATES.ACTIVO ? 'Activo' : 'Inactivo'}}
+            </td>
+            <td>
+              <div class="flex gap-4 justify-center py-2">
+                <ion-button class="w-10" fill="clear"  (click)="openModalnuevousuario(user)">
+                  <fa-icon [icon]="['far', 'edit']" class="text-xs text-primary"></fa-icon>
+                </ion-button>
+                
+                <ng-container *ngIf="user.user_state == STATES.ACTIVO">
+                  <ion-button class="w-10" fill="clear" (click)="activarDesactivarUsuario(user)">
+                    <fa-icon [icon]="['far', 'circle-xmark']" class="text-xs text-danger"></fa-icon>
+                  </ion-button>
+                </ng-container>
+
+                <ng-container *ngIf="user.user_state == STATES.INACTIVO">
+                  <ion-button class="w-10" fill="clear" (click)="activarDesactivarUsuario(user)">
+                    <fa-icon [icon]="['far', 'circle-check']" class="text-xs text-success"></fa-icon>
+                  </ion-button>
+                </ng-container>
+
+                <!-- <ion-button class="w-10" fill="clear" color="danger" (click)="activarDesactivarUsuario(user)">
+                  <fa-icon [icon]="['far', 'trash-alt']" class="text-xs text-danger"></fa-icon>
+                </ion-button> -->
+
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+</ng-container>
+
+

@@ -1,0 +1,42 @@
+.contenedorprinc{
+    @apply bg-white h-10 text-[#363636] flex;
+}
+.botons{
+    @apply flex px-4 flex-none w-auto items-center border-b-2 border-[#E4E4E4] text-sm font-montserrat font-normal justify-center cursor-pointer min-w-[68px]
+}
+.custom-icon {
+    position: absolute;
+    right: 10px;
+    top: 55%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #878787;
+    font-weight: 900;
+    font-size: 18px;
+}
+ion-select::part(icon) {
+    opacity: 0 !important; /* Oculta el icono sin afectar el diseño */
+    width: 0 !important;
+    height: 0 !important;
+}
+.select-c{
+    width: 100%;
+    // --padding-end: 40px;
+}
+// ::ng-deep ion-select {
+//     width: 100% !important;
+//     // max-width: none !important;
+//     // min-width: 100% !important;
+//     display: flex !important;
+// }
+  
+// ::ng-deep ion-select::part(text) {
+// flex-grow: 1 !important;
+// text-align: left !important;
+// }
+
+// ::ng-deep ion-select::part(icon) {
+// position: absolute !important;
+// right: 10px !important; /* Ajusta según necesites */
+// }
+  

@@ -1,0 +1,22 @@
+.cupon{
+    height: 44px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    padding: 0px 12px;
+    background: #F8F8F8;
+    border-radius: 8px;
+}
+.input-cup{
+    font-size: 18px;
+    font-weight: 600;
+    width: 165px;
+    --min-width: 165px;
+    --max-width: 300px;
+}
+.metodo-imagen{
+    width: 100%;
+    justify-content: center;
+    display: flex;
+}

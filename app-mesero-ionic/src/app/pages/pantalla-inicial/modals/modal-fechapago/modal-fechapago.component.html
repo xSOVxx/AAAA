@@ -1,0 +1,41 @@
+<div class="modal-content !gap-4">
+  <div class="dflex w-full h-full !gap-2">
+    <span class="title-modal">Fecha de pago</span>
+  </div>
+
+  <div class="fecha-contenedor">
+    <div class="fecha-display">
+      <strong>{{ fechaSeleccionada.dia }} {{ fechaSeleccionada.mes | slice:0:3 }}. {{ fechaSeleccionada.anio }}</strong>
+    </div>
+    
+    <div class="fecha-selectores">
+      <ion-label>Seleccionar Fecha</ion-label>
+      
+      <div class="inputfecha cursor-pointer h-12 px-3 flex justify-between items-center w-full border border-text-10 rounded-lg">
+        <div class="flex items-center gap-2">
+          <fa-icon [icon]="['fal', 'calendar-days']" class="text-sm text-primary"></fa-icon>
+          <ion-datetime-button datetime="datetime_start"></ion-datetime-button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div>
+    <div class="buttons"> 
+      <ion-button class="w-full" (click)="cancelar()" fill="outline" style="--color: #363636; --border-color: #C7C7C7 !important; --background: #FAFCFE !important;">Cancelar</ion-button>
+      <ion-button class="w-full text-white" (click)="aceptar()" fill="solid" style="--color: #3B82F6;">Agregar</ion-button>
+    </div>
+  </div>
+</div>
+
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime 
+    id="datetime_start" 
+    presentation="date" 
+    [(ngModel)]="fechaISO"
+    (ionChange)="actualizarFecha($event)">
+  </ion-datetime>
+  </ng-template>
+</ion-modal>

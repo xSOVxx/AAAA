@@ -1,0 +1,58 @@
+<div class="modal-content !gap-2">
+  <div class="dflex w-full h-full !gap-2">
+    <span class="title-modal">Método de pago</span>
+    <!-- ESTO SE OCULTA CUANDO SE SELECCIONA YAPE, PLIN E IZIPAY -->
+    <div *ngIf="![PAYMENT_METHODS.TIPO_PAGO_YAPE, PAYMENT_METHODS.TIPO_PAGO_PLIN].includes(selectedMetodo)" class="tabs-metodoP">
+      <div 
+        *ngFor="let metodo of metodosDePago; let i = index" 
+        class="tab-metodoP" 
+        [ngClass]="{'bg-primary text-white': selectedMetodo === metodo}" 
+        (click)="seleccionarMetodo(metodo)">
+        {{ PAYMENT_METHODS_LABELS[metodo] }}
+      </div>
+    </div> 
+    <!-- Si es Yape, Plin o Izipay, mostrar imagen -->
+    <div *ngIf="[PAYMENT_METHODS.TIPO_PAGO_YAPE, PAYMENT_METHODS.TIPO_PAGO_PLIN].includes(selectedMetodo)" class="metodo-imagen">
+      <img [src]="'/assets/img/' +  PAYMENT_METHODS_LABELS[selectedMetodo] + '.png'" width="70" height="70"/>
+    </div>
+    <!-- TARJETA -->
+    <app-tarjetas (eventTarjeta)="seleccionarTarjeta($event)" *ngIf="selectedMetodo === PAYMENT_METHODS.TIPO_PAGO_TARJETA"></app-tarjetas>
+    <!-- DESCUENTO  -->
+    <div *ngIf="selectedMetodo === 'Descuento'" class="cont-efect justify-center">
+      <ion-radio-group value="soles" class="flex gap-4">
+        <ion-radio value="porcentaje" mode="md" labelPlacement="end" (click)="seleccionarDescuento('porcentaje')">Porcentaje</ion-radio>
+        <ion-radio value="soles" mode="md" labelPlacement="end" (click)="seleccionarDescuento('soles')">Soles</ion-radio>
+        <ion-radio value="cupon" mode="md" labelPlacement="end" (click)="seleccionarDescuento('cupon')">Cupón</ion-radio>
+      </ion-radio-group>
+    </div>
+    <!-- ESTE DIV SOLO SALE CUANDO ESTAS EN DESCUENTOS Y SELECCIONA CUPON -->
+    <div *ngIf="selectedDescuento === 'cupon'" class="py-2.5 w-full">
+      <div class="cupon">
+        <fa-icon [icon]="['fal','tag']" class="text-base text-[#646464]"></fa-icon>
+        <ion-input placeholder="Ingresa un cupón" class="input-cup"></ion-input>
+      </div>
+    </div>
+    <!-- LA VALIDACION DEL NG-CONTAINER ES PARA CUANDO SE SELECCIONE CUPON SE OCULTE -->
+    <ng-container *ngIf="selectedDescuento !== 'cupon'">
+      <!-- EFECTIVO, TARJETA Y CREDITO -->
+      <div class="cont-efect">
+        <div 
+          *ngFor="let monto of montos; let i = index" 
+          class="efectivo" 
+          [ngClass]="{'border-primary text-xs bg-[#ECF4FF] text-primary': selectedIndex1 === i}" 
+          (click)="seleccionarMonto(i)">
+          {{ monto.valor }}
+        </div>
+      </div>
+    </ng-container>
+    <!-- LA VALIDACION DEL NG-CONTAINER ES PARA CUANDO SE SELECCIONE CUPON SE OCULTE -->
+    <ng-container *ngIf="selectedDescuento !== 'cupon'">
+      <!-- EFECTIVO, TARJETA Y CREDITO -->
+      <app-pinpad [monto]="montoSeleccionado" (valueChange)="obtenerValueSeleccionado($event)" ></app-pinpad>
+    </ng-container>
+  </div>
+  <ion-button fill="solid" (click)="confirmarMetodoPago()">
+    <fa-icon [icon]="['fas','plus-circle']" class="pr-2"></fa-icon>
+    {{ selectedMetodo === 'Descuento' ? 'Agregar' : 'Agregar pago' }}
+  </ion-button>
+</div>

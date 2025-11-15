@@ -1,0 +1,40 @@
+<div class="modal-content pb-0 h-full">
+  <div class="modal-content h-full !p-0">
+    <!-- <div class="flex flex-col gap-0.5">
+      <span class="title-modal">Hamburguesa Clásica</span>
+      <span class="secon-text">Carne de hamburguesa + papas + ensalada + cremas</span>
+      <span class="money">S/9.00</span>
+    </div> -->
+    <div class="flex flex-col gap-4 max-h-[450px] overflow-auto no-scroll">
+
+      <div class="modificadores-content">
+       
+        <div class="adicionar-content !px-1.5 !gap-2.5" >
+          <img *ngIf="producto?.product_urlimage" [src]="producto.product_urlimage" class="imagen" alt="">
+          <div class="flex flex-col w-full">
+            <span class="title-secon !font-normal">{{producto?.product_name}}</span>
+            <span class="title">S/ {{producto?.product_price}}</span>
+          </div>
+          <div class="quantity-selector">
+            <div class="btn-minus" (click)="decrease()">
+              <fa-icon [icon]="['fas','minus']"></fa-icon>
+            </div>
+            <div class="quantity-value">{{  formatTwoDigits(this.pedido.orderr_quantity ) }}</div>
+            <div class="btn-plus" (click)="increase()">
+              <fa-icon [icon]="['fas','plus']"></fa-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-nota">
+          <span class="title-secon !font-semibold !text-xs">Notas</span>
+          <textarea placeholder="Agrega notas para este producto" [(ngModel)]="pedido.orderr_note" ></textarea>
+        </div>
+      </div>
+    </div>
+  </div> 
+  <div class="button1">
+    <ion-button (click)="closeModal()" fill="outline" style="--color: #363636; --border-color: #C7C7C7 !important; --background: #FAFCFE !important;">Cancelar</ion-button>
+    <ion-button (click)="saveOrder()" fill="solid">Agregar</ion-button>
+  </div>
+</div>

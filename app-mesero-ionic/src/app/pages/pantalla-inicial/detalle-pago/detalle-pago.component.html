@@ -1,0 +1,139 @@
+<ion-content [fullscreen]="true">
+  <div class="content !gap-2 overflow-auto"> 
+    <div class="cont-detalleP">
+      <div class="mesa-c">
+        <span class="title-modal">Mesa M05</span>
+        <div class="flex flex-col">
+          <span class="text-xs font-medium">Nº DE RECIBO</span>
+          <span class="text-xs">5448964616576</span>
+        </div>
+      </div>
+      <div class="mesa-c">
+        <span class="text-xs font-medium">Fecha: 02 Ene, 2022</span>
+        <span class="text-xs font-medium">Hora:15:00 P.M.</span>
+      </div>
+    </div>
+    <div class="detalle-pago h-full overflow-auto">
+      <div class="detalle-pago !gap-2">
+        <!-- SOLO SALE CUANDO ES DIVISION DE CUENTAS -->
+        <div class="division-cuentas" (click)="toggleCuenta('C1')" *ngIf="false">
+          <span class="title-secon"><span class="text-primary">(C1)</span> CUENTA 1</span>
+          <span class="px-1"><fa-icon [icon]="['fas', cuentasVisibles['C1'] ? 'chevron-up' : 'chevron-down']" class="text-sm"></fa-icon></span>
+        </div>
+        <!-- ES UN RESUMEN DE VENTA DE PEDIDOS NORMALES -->
+        <div class="detalle-pago" *ngIf="!cuentasVisibles['C1']">
+          <div class="flex flex-col gap-2.5">
+            <div class="mesa-c">
+              <span class="title-secon !text-xs">Cliente:</span>
+              <span class="text-xs">Roberto Adrián Gonzáles Requena</span>
+            </div>
+            <div class="cont-detalleP plus">
+              <span class="title-secon !text-xs">Productos</span>  
+              <div class="prod !gap-2 flex-col">
+                <div class="prod !border-none !p-0" *ngFor="let item of productos">
+                  <span class="title-secon !text-xs flex-none">{{ item.cantidad }}</span>
+                  <div class="flex flex-col w-full">
+                    <span class="text-xs text-[#4F4F4F]">{{ item.nombre }}</span>
+                    <span class="text-[10px] text-[#878787]">{{ item.tipo }}</span>
+                  </div>
+                  <span class="text-xs flex-none">S/ {{ item.precio | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cont-detalleP plus">
+            <span class="title-secon !text-xs">Información del pago</span>  
+            <div class="prod !p-2 flex-col">
+              <span class="title-secon !text-xs">Método de pago:</span>
+              <div *ngFor="let item of detalles" class="medios-pag">
+                <span class="flex-none" [ngClass]="{
+                    'text-primary': item.tipo === 'efectivo',
+                    'text-text-85': item.tipo === 'normal',
+                    'text-[#363636]': item.tipo === 'descuento'
+                  }">
+                  {{ item.label }}
+                </span>
+                <div class="contenidodepago" [ngClass]="{
+                  '!border-primary': item.tipo === 'efectivo'}"></div>
+                <span class="flex-none" [ngClass]="{
+                    'text-text-65': item.tipo === 'efectivo',
+                    'text-[#4F4F4F]': item.tipo === 'normal',
+                    'text-danger': item.tipo === 'descuento'
+                  }">
+                  {{ item.valor }}
+                </span>
+              </div>
+              <div class="medios-pag total-bg">
+                <span class="title-secon flex-none text-xs">TOTAL:</span>
+                <div class="contenidodepago"></div>
+                <span class="title-secon flex-none text-xs">S/12.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SOLO SALE CUANDO ES DIVISION DE CUENTAS -->
+      <div class="detalle-pago !gap-2" *ngIf="false">
+        <div class="division-cuentas" (click)="toggleCuenta('C2')">
+          <span class="title-secon"><span class="text-primary">(C2)</span> CUENTA 2</span>
+          <span class="px-1"><fa-icon [icon]="['fas', cuentasVisibles['C2'] ? 'chevron-up' : 'chevron-down']" class="text-sm"></fa-icon></span>
+        </div>
+        <div class="detalle-pago" *ngIf="cuentasVisibles['C2']">
+          <div class="flex flex-col gap-2.5">
+            <div class="mesa-c">
+              <span class="title-secon !text-xs">Cliente:</span>
+              <span class="text-xs">Roberto Adrián Gonzáles Requena</span>
+            </div>
+            <div class="cont-detalleP plus">
+              <span class="title-secon !text-xs">Productos</span>  
+              <div class="prod !gap-2 flex-col">
+                <div class="prod !border-none !p-0" *ngFor="let item of productos">
+                  <span class="title-secon !text-xs flex-none">{{ item.cantidad }}</span>
+                  <div class="flex flex-col w-full">
+                    <span class="text-xs text-[#4F4F4F]">{{ item.nombre }}</span>
+                    <span class="text-[10px] text-[#878787]">{{ item.tipo }}</span>
+                  </div>
+                  <span class="text-xs flex-none">S/ {{ item.precio | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cont-detalleP plus">
+            <span class="title-secon !text-xs">Información del pago</span>  
+            <div class="prod !p-2 flex-col">
+             <span class="title-secon !text-xs">Método de pago:</span>
+             <div *ngFor="let item of detalles" class="medios-pag">
+              <span class="flex-none" [ngClass]="{
+                  'text-primary': item.tipo === 'efectivo',
+                  'text-text-85': item.tipo === 'normal',
+                  'text-[#363636]': item.tipo === 'descuento'
+                }">
+                {{ item.label }}
+              </span>
+              <div class="contenidodepago" [ngClass]="{
+                '!text-primary': item.tipo === 'efectivo'}"></div>
+              <span class="flex-none" [ngClass]="{
+                  'text-text-65': item.tipo === 'efectivo',
+                  'text-[#4F4F4F]': item.tipo === 'normal',
+                  'text-danger': item.tipo === 'descuento'
+                }">
+                {{ item.valor }}
+              </span>
+            </div>
+            <div class="medios-pag total-bg">
+              <span class="title-secon flex-none text-xs">TOTAL:</span>
+              <div class="contenidodepago"></div>
+              <span class="title-secon flex-none text-xs">S/12.00</span>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="button !gap-2.5">
+      <ion-button  fill="solid" routerLink="/pantalla-inicial">
+        <fa-icon [icon]="['fas','plus-circle']" class="leading-none pr-1.5"></fa-icon>Nueva venta
+      </ion-button>
+    </div>
+  </div>  
+</ion-content>

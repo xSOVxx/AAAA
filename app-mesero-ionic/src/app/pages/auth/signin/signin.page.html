@@ -1,0 +1,19 @@
+<ion-content [fullscreen]="true">
+  <div class="inicio-sesion">
+    <div class="content-inicio-sesion">
+      <!-- <img src="assets/img/logo-rest-black.png" class="self-center" width="234.62px" height="39.021px" alt=""> -->
+      <div class="content-caja">
+        <div class="dflex gap-6">
+          <ng-container *ngIf="selecciontabs ==='caja' && !olvidasteContra">
+            <app-validacion-datos-mesero *ngIf="selecciontabs ==='caja' && !olvidasteContra"
+            [mostrarCaja]="false"
+            (usuarioValidado)="ingresarUsuario($event)"
+            (contrasenaValidado)="ingresarContrasena($event)"></app-validacion-datos-mesero>
+          </ng-container>
+        </div>
+        <ion-button fill="solid" (click)="iniciarSesion()" *ngIf="selecciontabs ==='caja' && !olvidasteContra">Iniciar sesión</ion-button>
+      </div>
+    </div>
+    <span class="version">Version <span class="font-normal">v1.1.95</span></span>
+  </div>
+</ion-content>

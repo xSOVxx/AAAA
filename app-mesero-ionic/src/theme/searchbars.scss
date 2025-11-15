@@ -1,0 +1,36 @@
+ion-searchbar{
+
+    @apply p-0 h-9 text-xs rounded border border-[#C7C7C7];
+     
+     ion-icon {
+       width: 16px !important;
+       top: 0px !important;
+     }
+     &.filter-search {
+       @apply p-0;
+   
+       .searchbar-input {
+         font-size: 14px;
+         -webkit-padding-start: 49px;
+         padding-inline-start: 49px;
+       }
+     }
+   }
+   .sc-ion-searchbar-md{
+     height: 100% !important;
+     border-radius: 4px !important;
+     color: #363636;
+   }
+   .searchbar-input.sc-ion-searchbar-md{
+    width: 95% !important;
+   }
+   .searchbar-input.sc-ion-searchbar-ios {
+    background: white !important;
+    height: 36px !important;
+    --min-height: 36px !important;
+    --height: 36px !important;
+    min-height: 36px !important;
+   }
+   .searchbar-search-icon.sc-ion-searchbar-ios {
+    inset-inline-start: 11px;
+   }

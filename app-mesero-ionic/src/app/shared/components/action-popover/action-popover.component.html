@@ -1,0 +1,23 @@
+<ng-container *ngIf="allowNavigation">
+  <ion-item class="popover"
+    lines="none"  detail="false"
+    style="--background: white !important;"
+    button 
+    *ngFor="let item of items; index as i" 
+    (click)="closeModal(item)">
+    <fa-icon *ngIf="vericon" [icon]="item.icon" class="icon"></fa-icon>  
+    <ion-label class="!text-sm text-[#363636]">{{ item.valor }}</ion-label>
+  </ion-item>
+</ng-container>
+ 
+<div class="content-cerrarS" *ngIf="!allowNavigation">
+  <div class="user-cont">
+    <fa-icon [icon]="['fal', 'user']" class="text-xs"></fa-icon>  
+    <span class="text-xs">Usuario: Herbervest</span>
+  </div>
+  <div class="user-cont text-danger" (click)="closeModal({ valor: 'Cerrar sesión' })">
+    <fa-icon [icon]="['fal', 'right-from-bracket']" class="text-xs"></fa-icon> 
+    <span class="text-xs text-danger">Cerrar sesión</span>
+  </div>
+  <div class="version-cont">versión 1.4.46</div>
+</div>

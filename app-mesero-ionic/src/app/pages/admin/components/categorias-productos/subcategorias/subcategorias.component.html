@@ -1,0 +1,98 @@
+<ng-container *ngIf="{
+  categoriaList: categoriaList$ | async,
+  categoriaListLoading: categoriaListLoading$ | async,
+  productoList: productoList$ | async,
+  productoListLoading: productoListLoading$ | async,
+} as vm">
+
+  <ion-content [fullscreen]="true">
+    <!-- <app-sidebar sidebar [ispantallacocina]="true"></app-sidebar> -->
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <app-loading *ngIf="vm.categoriaListLoading || vm.productoListLoading"></app-loading>
+      <div class="sub-content gap-4 flex-col flex">
+        <div class="flex items-center pb-2 border-b border-text-5 gap-1.5">
+          <ion-button fill="clear" class="!w-fit" (click)="volver()">
+            <fa-icon [icon]="['far','arrow-left']" class="text-xl"></fa-icon>
+          </ion-button>
+
+          <span class="text-2xl font-bold font-montserrat">{{subcategoria_idFromRoute != '0' ? 'Subcategoria' : 'Categoría'}}:
+            <span class="text-primary">
+              {{categoriaActual?.category_name || 'Sin nombre'}}
+            </span>
+          </span>
+          <ion-button class="w-fit !ml-auto" fill="clear" (click)="openModalcrearcategoria(categoriaActual)">
+            <fa-icon [icon]="['far','edit']" class="text-xs pr-1.5"></fa-icon>
+            Editar {{subcategoria_idFromRoute != '0' ? 'subcategoría' : 'categoría'}}
+          </ion-button>
+        </div>
+        <ng-container *ngIf="subcategoria_idFromRoute == '0'">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-bold font-montserrat">Subcategorías</span>
+            <ion-button class="w-fit underline" fill="clear" (click)="openModalcrearcategoria()"><fa-icon [icon]="['fas','circle-plus']" class="text-xs pr-1.5"></fa-icon>Crear subcategoría</ion-button>
+          </div>
+          <div class="grid grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4 content-baseline"*ngIf="!vm.categoriaListLoading && (vm.categoriaList && vm.categoriaList.length)">
+            <div *ngFor="let subcategoria of vm.categoriaList" (click)="goToSubCategoria(subcategoria)"
+              class="w-full rounded-xl border border-b-[6px] p-1 border-text-5 border-b-primary flex border-solid flex-col justify-center items-center h-24 gap-2 relative cursor-pointer ion-activatable">
+              <ion-ripple-effect class="rounded-lg"></ion-ripple-effect>
+              <span class="line-clamp-2 font-montserrat text-lg font-bold text-center leading-normal">{{subcategoria.category_name}}</span>
+              <span class="text-right w-full">{{formatTwoDigits(subcategoria?.cantidad_productos ?? 0)}} prod.</span>
+             </div>
+          </div>
+          <app-emptys class="h-28 w-full" *ngIf="!vm.categoriaListLoading && (!vm.categoriaList || !vm.categoriaList.length)"
+            imageSrc="assets/img/empty.png"
+            title="No se encontraron sub categorias"
+            text="Puedes crear una subcategoría haciendo click en el botón de crear subcategoría">
+          </app-emptys>
+
+        </ng-container>
+        <div class="flex gap-4">
+          <ion-input fill="outline" placeholder="Buscar productos de la categoría" debounce="400" [(ngModel)]="busquedaProducto" (ngModelChange)="cargarProductos(busquedaProducto)"></ion-input>
+          <ion-button class="w-fit" (click)="openModalcrearProductos()"><fa-icon [icon]="['fas','circle-plus']" class="text-xs pr-1.5"></fa-icon>Crear producto</ion-button>
+        </div>
+        <div class="flex-grow flex flex-col gap-2 overflow-auto" *ngIf="!vm.productoListLoading && (vm.productoList && vm.productoList.length)">
+          <table>
+            <tr class="bg-blues">
+              <th class="py-2 pl-2 text-left text-text-45 text-xs font-medium">Producto</th>
+              <th class="text-text-45 text-xs font-medium">Stock</th>
+              <th class="text-text-45 text-xs font-medium">Precio</th>
+              <th class="text-text-45 text-xs font-medium">Acciones</th>
+            </tr>
+            <tr class="border-b" *ngFor="let producto of vm.productoList;let i = index">
+              <td class="text-sm text-left font-bold">{{producto.product_name}}</td>
+              <td class="text-sm text-center">Quedan {{formatTwoDigits(producto.product_stock)}} und</td>
+              <td class="text-sm text-center">S/ {{producto.product_price}}</td>
+              <td>
+                <div class="flex gap-4 justify-center py-2">
+                  <ion-button class="w-10" fill="clear" (click)="openModalcrearProductos(producto)">
+                    <fa-icon [icon]="['far', 'edit']" class="text-xs text-primary"></fa-icon>
+                  </ion-button>
+
+                  <ng-container *ngIf="producto.product_state != STATES.ACTIVO">
+                    <ion-button class="w-10" fill="clear" color="success" (click)="inactivarActivarProducto(producto)">
+                      <fa-icon [icon]="['far', 'check-circle']" class="text-xs text-success"></fa-icon>
+                    </ion-button>
+                  </ng-container>
+
+                  <ng-container *ngIf="producto.product_state == STATES.ACTIVO">
+                    <ion-button class="w-10" fill="clear" color="warning" (click)="inactivarActivarProducto(producto)">
+                      <fa-icon [icon]="['far', 'circle-minus']" class="text-xs text-warning"></fa-icon>
+                    </ion-button>
+                  </ng-container>
+
+          
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+         <app-emptys class="h-28 w-full" *ngIf="!vm.productoListLoading && (!vm.productoList || !vm.productoList.length)"
+            imageSrc="assets/img/empty.png"
+            title="No se encontraron productos"
+            text="Puedes crear un producto haciendo click en el botón de crear producto">
+          </app-emptys>
+      </div>
+    </div>
+  </ion-content>
+
+</ng-container>
+

@@ -1,0 +1,16 @@
+<div class="modal-content pb-0 h-full">
+  <span class="title-modal">{{producto?.product_name}}</span>
+  <div class="content-nota gap-2">
+    <span class="title-secon !font-semibold !text-xs">Notas</span>
+    <div class="flex !h-full gap-3 flex-col">
+      <div class="notasRapidas">
+        <div class="badge flex-none" *ngFor="let notaItem of notasRapidas; let i = index" (click)="seleccionarNota(notaItem)">{{ notaItem.description }}</div>
+      </div>
+      <textarea placeholder="Agrega notas para este producto" [value]="nota"></textarea>
+    </div>
+  </div>
+  <div class="button1">
+    <ion-button fill="outline" style="--color: #363636; --border-color: #C7C7C7 !important; --background: #FAFCFE !important;" (click)="closeModal( false)">Cancelar</ion-button>
+    <ion-button fill="solid" (click)="closeModal(true)">Guardar</ion-button>
+  </div>
+</div>

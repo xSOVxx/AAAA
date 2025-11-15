@@ -1,0 +1,53 @@
+<ng-container  *ngIf="{ cocinaState : $cocina | async} as vm">
+
+  <ion-content [fullscreen]="true" >
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <div class="sub-content">
+        <div class="flex flex-col border border-text-5 rounded-lg gap-4 w-full overlay-hidden"
+          *ngFor="let mesa of vm.cocinaState;let i = index" (click)="modalDetalle(mesa)">
+          <div class="flex items-center justify-between p-3 border-b border-text-5" 
+            [ngClass]="{'bg-success-5': i == 0, 'bg-warning-5': i == 1, 'bg-[#FFEDF3]': i >= 2}">
+            <div class="flex items-start">
+              <div class="p-1">
+                <fa-icon [icon]="['fal','plate-utensils']" class="text-sm text-primary"></fa-icon>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-montserrat text-text-65 text-xl font-bold">{{mesa?.tablee_name}}</span>
+                <span class="text-xs text-text-65"><span class="font-medium text-text-65">Mozo:</span> 
+                 {{mesa?.mozo ? mesa?.mozo?.user_name : 'Sin Asignar'}}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2 px-3 pb-3">
+            <div class="flex items-start gap-2.5 border-b border-text-5 pb-2.5 p-1" *ngFor="let pedido of mesa.pedidos"
+            [ngClass]="{'bg-[#ef44446c] !rounded':pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO, 'pedidopendiente rounded':pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_PENDIENTE}">
+              <span class="text-sm font-bold">{{pedido?.orderr_quantity*1}}</span>
+              <div class="flex flex-col gap-2 w-full">
+                <span class="text-sm font-medium line-clamp-2">{{pedido?.orderr_productname}}</span>
+                <div class="flex justify-between items-center w-full">
+                  <div class="bg-primary-5 rounded-xl px-4 py-0.5"   *ngIf="pedido?.orderr_note">
+                    <span class="text-xs font-medium text-primary">{{pedido?.orderr_note}}</span>
+                  </div>
+                  <div class="flex items-center gap-1" *ngIf="pedido?.orderr_datecreation">
+                    <fa-icon [icon]="['fal','clock']" class="text-xxs"></fa-icon>
+                    <span class="text-xs font-semibold">Hace {{getTimeElapsedShort(pedido?.orderr_datecreation)}}</span>
+                  </div>
+                  <div class="flex px-2 items-center border ml-auto border-danger rounded-full mr-2" *ngIf="pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO">
+                    <span class="text-danger text-sm font-semibold">Agotado</span>
+                  </div>
+                  <div class="flex px-2 items-center border ml-auto border-success rounded-full mr-2" *ngIf="pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_DESPACHADO">
+                    <span class="text-success text-sm font-semibold">Despachado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+
+</ng-container>
+

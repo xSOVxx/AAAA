@@ -1,0 +1,4 @@
+.sub-content{
+    @apply h-full w-full flex flex-col gap-4 overflow-auto content-baseline;
+    --padding-bottom: calc(var(--ion-safe-area-bottom));
+}

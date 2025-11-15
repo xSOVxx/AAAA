@@ -1,0 +1,62 @@
+.secon-text{
+    font-size: 12px;
+    color: #646464;
+    font-weight: 400;
+}
+.money{
+    color: #3B82F6;
+    font-size: 14px;
+    font-weight: 700;
+}
+.canti-content{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E4E4E4;
+}
+.modificadores-content{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    gap: 8px;
+}
+.modificadores{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #E4E4E4;
+}
+.descrip-mo{
+    padding: 8px 0px 8px 0px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+.btn-angle{
+    height: 20px;
+    padding: 0px 4px 0px 4px;
+    font-size: 14px;
+    color: #363636;
+    display: flex;
+    justify-content: center;
+}
+.adicionar-content{
+    padding: 8px 16px 12px 0px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    border-bottom: 1px solid #E4E4E4;
+}
+.imagen{
+    border-radius: 5px;
+    height: 33px;
+    width: 63px;
+    flex: none;
+    object-fit: cover;
+}

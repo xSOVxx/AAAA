@@ -1,0 +1,68 @@
+<div class="dflex w-full h-full gap-2">
+  <div class="mont">
+    <span class="mont-text">{{ displayedAmount }}</span>
+    <span *ngIf="mostrarMontoExtra" class="text-lg">(S/ {{montoExtra | number : '1.2-2'}})</span>
+  </div>
+  <table class="numeric-keypad">
+    <tr class="">
+      <!-- Fila de los números 1, 2, 3 -->
+      <td class="num1">
+       <div class="cont-num" (click)="onKeyPress('1')">1</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('2')">2</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('3')">3</div>
+      </td>
+      <!-- Botón de elminar numero por numero -->
+      <td class="text-center" rowspan="4">
+        <div class="cont-num h-[96.2%]" (click)="onDelete()">
+          <fa-icon [icon]="['fas', 'backspace']" class="text-xl text-[#93BAFA]"></fa-icon>
+        </div>
+      </td>
+    </tr>
+    <tr class="">
+      <!-- Fila de los números 4, 5, 6 -->
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('4')">4</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('5')">5</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('6')">6</div>
+      </td>
+    </tr>
+    <tr class="">
+      <!-- Fila de los números 7, 8, 9 -->
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('7')">7</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('8')">8</div>
+      </td>
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('9')">9</div>
+      </td>
+    </tr>
+    <tr class="">
+      <!-- Botón 00 -->
+      <td  class="num1">
+        <div class="cont-num" (click)="onKeyPress('00')">00</div>
+      </td>
+      <!-- Número 0 -->
+      <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('0')">0</div>
+      </td>
+      <!-- Número . -->
+      <!-- <td class="num1">
+        <div class="cont-num" (click)="onKeyPress('.')">.</div>
+      </td> -->
+      <!-- Botón C -->
+      <td class="num1">
+        <div class="cont-num" (click)="onClear()">C</div>
+      </td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,33 @@
+<div class="modal-content !gap-2">
+
+  <div class="dflex w-full h-full !gap-2">
+    <span class="title-modal">Ingresar propina</span>
+    <div class="tabs-metodoP">
+      <div 
+        *ngFor="let metodo of metodosDePago; let i = index" 
+        class="tab-metodoP" 
+        [ngClass]="{'bg-primary text-white': selectedMetodo === metodo}" 
+        (click)="seleccionarMetodo(metodo)">
+        {{ metodo }}
+      </div>
+    </div>
+    <div class="cont-efect">
+      <div 
+        *ngFor="let tab of tabs; let i = index" 
+        class="efectivo gap-1" 
+        [ngClass]="{'border-primary text-xs bg-[#ECF4FF] !text-primary': selectedIndex1 === i}" 
+        (click)="seleccionarTabs(i)">
+        <fa-icon [icon]="tab.icono" class="color"
+        [ngClass]="{'!text-primary': selectedIndex1 === i}"></fa-icon> {{ tab.nombre }}
+      </div>
+    </div>
+    <app-pinpad [mostrarMontoExtra]="mostrarMontoExtra" [montoExtra]="monto"
+    [isPercentage]="isPercentage"
+    (valueChange)="obtenerValueSeleccionado($event)"
+    ></app-pinpad>
+  </div>
+
+  <ion-button fill="solid" (click)="confirmarPropina()">
+    <fa-icon [icon]="['fas','plus-circle']" class="pr-2"></fa-icon>Agregar propina
+  </ion-button>
+</div>

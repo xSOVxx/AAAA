@@ -1,0 +1,37 @@
+<ng-container *ngIf="{
+  categoriaList: categoriaList$ | async,
+  categoriaListLoading: categoriaListLoading$ | async
+} as vm">
+
+  <ion-content [fullscreen]="true" >
+    <!-- <app-sidebar sidebar [ispantallacocina]="true"></app-sidebar> -->
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <app-loading *ngIf="vm.categoriaListLoading"></app-loading>
+      <div class="sub-content gap-4 flex-col flex">
+        <div class="flex items-center pb-2 border-b border-text-5 gap-1.5">
+          <fa-icon [icon]="['far','plate-utensils']" class="text-xl"></fa-icon>
+          <span class="text-2xl font-bold font-montserrat">Categorías y productos</span>
+        </div>
+        <div class="flex gap-4">
+          <ion-input [debounce]="300" [(ngModel)]="busqueda" fill="outline" placeholder="Buscar categorias" (ngModelChange)="cargarCategorias(busqueda)" ></ion-input>
+          <ion-button class="w-fit" (click)="openModalcrearcategoria()"><fa-icon [icon]="['fas','circle-plus']" class="text-xs pr-1.5"></fa-icon>Crear categoría</ion-button>
+        </div>
+        <div class="px-4 py-2 bg-Background-light rounded-lg flex items-center gap-2">
+          <fa-icon [icon]="['fal','circle-info']" class="text-xs text-text-65"></fa-icon>
+          <span class="text-sm text-text-65">Para crear un producto ingresa a una categoría</span>
+        </div>
+        <div class="grid grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4 content-baseline">
+          <div *ngFor="let categoria of vm.categoriaList" (click)="goTocategorias(categoria)"
+            class="w-full rounded-xl border border-b-[6px] p-1 border-text-5 border-b-primary flex border-solid flex-col justify-center items-center h-24 gap-2 relative cursor-pointer ion-activatable">
+            <ion-ripple-effect class="rounded-lg"></ion-ripple-effect>
+            <span class="line-clamp-2 font-montserrat text-lg font-bold text-center leading-normal">{{categoria.category_name}}</span>
+            <span class="text-right w-full">{{formatTwoDigits(categoria?.cantidad_productos ?? 0)}} prod.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+
+
+</ng-container>
+

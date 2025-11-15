@@ -1,0 +1,53 @@
+<div class="flex flex-col py-5 px-4 gap-4 h-full overflow-auto">
+  <div class="flex justify-between items-center pb-2 border-b">
+    <div class="flex items-center gap-1.5">
+      <fa-icon [icon]="['fal','plate-utensils']" class="text-xl text-primary"></fa-icon>
+      <span class="font-montserrat text-2xl font-bold">Detalle de <span class="text-primary">"#{{venta.sale_id}}"</span></span>
+    </div>
+    <div class="cursor-pointer" (click)="closeModal()">
+      <fa-icon [icon]="['fal','xmark']" class="text-xl text-primary"></fa-icon>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 overflow-auto h-full max-h-[500px]">
+    <div class="flex justify-between items-center">
+      <span class="font-bold">Mesa: <span>Mesa {{venta.mesa.tablee_name}}</span></span>
+      <span class="font-bold">Fecha: 
+        <span>
+         {{venta.sale_datecreation | date:'dd MMM, yyyy h:mm a'}}
+        </span>
+      </span>
+    </div>
+    <div class="flex justify-between items-center">
+      <span class="font-bold">Cliente: <span>{{venta.customer_name}}</span></span>
+      <span class="font-bold">Mesero: <span> {{venta.mesero.user_name}}</span></span>
+    </div>
+    <span class="font-bold text-xl font-montserrat">Productos</span>
+    <div class="p-2 rounded-lg border border-text-5 flex flex-col gap-4 overflow-auto">
+      <div class="flex gap-4 pb-2 border-b border-text-5 px-2" *ngFor="let detalle of venta.detalle;let i = index">
+        <span class="font-bold text-lg">{{detalle.saledetail_quantity | number}}</span>
+        <span class="w-full whitespace-normal">{{detalle.product_name}}</span>
+        <span class="whitespace-nowrap">S/ {{detalle.saledetail_price | number}}</span>
+      </div>
+    </div>
+    <div class="flex justify-end">
+      <div class="bg-Background-light flex flex-col gap-2 p-4 rounded-lg w-96">
+        <div class="flex justify-between items-center" *ngFor="let pago of venta.pagos">
+          <span class="text-sm">{{pago.payment_name}} {{pago.salepayment_tip == '1' ? '(Propina)' : ''}}</span>
+          <span class="font-bold">S/ {{pago.salepayment_amount | number:'1.2-2'}}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-sm text-danger">Descuento</span>
+          <span class="font-bold text-danger">- S/ {{venta.sale_discount | number:'1.2-2'}}</span>
+        </div>
+        <div class="flex justify-between items-center font-bold">
+          <span class="text-1xl">Total Venta</span>
+          <span class="text-1xl">S/ {{venta.sale_total | number:'1.2-2'}}</span>
+        </div>
+        <div class="flex justify-between items-center font-bold">
+          <span class="text-1">Total Pagado</span>
+          <span class="text-2xl">S/ {{getTotalPagado() | number:'1.2-2'}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

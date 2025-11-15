@@ -1,0 +1,73 @@
+<div class="flex flex-col pt-5 px-4 gap-4 h-full overflow-auto">
+  <div class="flex justify-between items-center pb-2 border-b">
+    <div class="flex items-center gap-1">
+      <fa-icon [icon]="['fal','plate-utensils']" class="text-xl text-primary"></fa-icon>
+      <span class="font-montserrat text-2xl font-bold">{{mesa?.tablee_name}}</span>
+    </div>
+    <div class="cursor-pointer" (click)="closeModal()">
+      <fa-icon [icon]="['fal','xmark']" class="text-xl text-primary"></fa-icon>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 overflow-auto h-full">
+    <div class="flex justify-between items-center">
+      <span class="text-text-65">Mozo:  {{mesa?.mozo ? mesa?.mozo?.user_name : 'Sin Asignar'}}</span>
+      <div class="flex gap-4 items-center">
+        <span class="font-bold">Nº pedidos: {{formatTwoDigits(mesa?.pedidos?.length ?? 0)}}</span>
+        <!-- <div class="flex items-center px-4 py-0.5 rounded-lg gap-1">
+          <fa-icon [icon]="['fal','clock']" class="text-xs text-success"></fa-icon>
+          <span class="text-success">05 seg</span>
+        </div> -->
+      </div>
+    </div>
+    <table>
+      <tr class="bg-blues">
+        <th class="w-14 py-2 text-text-45 text-xs font-medium">Cant.</th>
+        <th class="text-left text-text-45 text-xs font-medium">Producto</th>
+        <th class="text-text-45 text-xs font-medium">Tiempo de espera</th>
+        <th class="text-text-45 text-xs font-medium">Acciones</th>
+      </tr>
+      <tr class="border-b" *ngFor="let pedido of mesa?.pedidos || [];let i = index">
+        <td class="text-sm font-bold text-center">1</td>
+        <td class="py-2">
+          <div class="flex flex-col">
+            <span class="text-sm font-medium">{{pedido?.orderr_productname}}</span>
+            <div class="text-primary bg-primary-5 px-4 py-0.5 rounded-full w-fit font-bold" *ngIf="pedido?.orderr_note">{{pedido?.orderr_not}}</div>
+          </div>
+        </td>
+        <td class="text-text-45 text-sm text-center"><span><fa-icon [icon]="['fal','clock']" class="text-xs pr-1.5"></fa-icon>{{getTimeElapsedShort(pedido?.orderr_datecreation)}}</span></td>
+        <td>
+          <div class="flex gap-4 justify-center">
+            <div class="p-2 flex items-center cursor-pointer rounded-lg border gap-4 border-text-5" [ngClass]="{'bg-success-5 border-success text-success': pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_DESPACHADO}"
+              (click)="despacharAgotarPedido(pedido, ESTADO_PEDIDO_COCINA.PEDIDO_DESPACHADO)">
+              <span class="text-xs font-medium" [ngClass]="{'text-success':pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_DESPACHADO}">Despachado</span>
+              <fa-icon [icon]="['far','circle']" class="text-xl"></fa-icon>
+            </div>
+            <div class="p-2 flex items-center cursor-pointer rounded-lg border gap-4 border-text-5" [ngClass]="{'bg-[#FFEDF3] border-danger text-danger':pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO}"
+             (click)="despacharAgotarPedido(pedido, ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO)">
+              <span class="text-xs font-medium" [ngClass]="{'text-danger':pedido?.orderr_statecuisine == ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO}">Agotado</span>
+              <fa-icon [icon]="['far','rectangle']" class="text-xl"></fa-icon>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="flex flex-none h-16 mt-4 border-t cursor-pointer">
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="closeModal()">
+    <fa-icon [icon]="['far','xmark-circle']" class="text-xl"></fa-icon>
+    <span class="font-medium text-xs">Cancelar</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="despacharAgotarTodosPedidos(ESTADO_PEDIDO_COCINA.PEDIDO_AGOTADO)">
+    <fa-icon [icon]="['fas','warning']" class="text-xl text-danger"></fa-icon>
+    <span class="font-medium text-xs text-danger">Agotar todo</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="despacharAgotarTodosPedidos(ESTADO_PEDIDO_COCINA.PEDIDO_DESPACHADO)">
+    <fa-icon [icon]="['fas','hand-holding-box']" class="text-xl text-success"></fa-icon>
+    <span class="font-medium text-xs text-success"> Despachar todo</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col gap-1.5 bg-primary" (click)="despacharAgotarPedidos()">
+    <fa-icon [icon]="['fas','save']" class="text-xl text-white"></fa-icon>
+    <span class="font-medium text-xs text-white">Guardar cambios</span>
+  </div>
+</div>

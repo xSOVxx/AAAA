@@ -1,0 +1,8 @@
+.selectorformatopago{
+    @apply px-2.5 border border-text-10 rounded-tr rounded-br h-10 w-[70px] flex-none flex justify-between items-center;
+}
+ion-select::part(icon) {
+    opacity: 0 !important; /* Oculta el icono sin afectar el diseño */
+    width: 0 !important;
+    height: 0 !important;
+}

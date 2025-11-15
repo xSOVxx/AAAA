@@ -1,0 +1,86 @@
+<ng-container *ngIf="{
+  ventasList: ventasList$ | async,
+  ventasListLoading: ventasListLoading$ | async,
+  ventasListError: ventasListError$ | async
+} as vm">
+
+  <ion-content [fullscreen]="true" >
+    <!-- <app-sidebar sidebar [ispantallacocina]="true" (refreshEvent)="loadVentasList()" ></app-sidebar> -->
+    <div class="content h-[90.4%] pt-4 no-scroll">
+      <app-loading *ngIf="vm.ventasListLoading"></app-loading>
+      <div class="sub-content gap-4 flex-col flex">
+        <div class="flex items-center pb-2 border-b border-text-5 gap-1.5">
+          <fa-icon [icon]="['fal','receipt']" class="text-xl"></fa-icon>
+          <span class="text-2xl font-bold font-montserrat">Informe de ventas</span>
+        </div>
+        <div class="flex gap-4">
+          <ion-input #buscador fill="outline" placeholder="Buscar.." [disabled]="vm.ventasListLoading || (!vm.ventasList || !vm.ventasList.length)"
+          [(ngModel)]="busqueda" (ngModelChange)="loadVentasList()"
+          debounce="500"
+          ></ion-input>
+          <div class="flex gap-2 items-center">
+            <div class="cumston w-36 flex-none">
+              <ion-datetime-button datetime="datetime"></ion-datetime-button>
+            </div>
+            -
+            <div class="cumston w-36 flex-none">
+              <ion-datetime-button datetime="datetime2"></ion-datetime-button>
+            </div>
+          </div>
+        </div>
+        <app-emptys class="h-28 w-full" *ngIf="!vm.ventasListLoading && (!vm.ventasList || !vm.ventasList.length)"
+          [imageSrc]="vm.ventasListError ? '' : 'assets/img/empty.png' "
+          [title]="vm.ventasListError ? 'Error al cargar las ventas' : 'No hay ventas registradas'"
+          [text]="vm.ventasListError ? 'Intente nuevamente más tarde' : 'Registre una venta para ver los informes'"
+          >
+        </app-emptys>
+        <div class="flex-grow flex flex-col gap-2 overflow-auto" *ngIf="!vm.ventasListLoading && vm.ventasList && vm.ventasList.length">
+          <table>
+            <tr class="bg-blues">
+              <th class="py-2 pl-2 text-left text-text-45 text-xs font-medium">COD</th>
+              <th class="text-text-45 text-xs font-medium">Fecha</th>
+              <th class="text-text-45 text-xs font-medium">Mesero</th>
+              <th class="text-text-45 text-xs font-medium">Cliente</th>
+              <th class="text-text-45 text-xs font-medium">Monto</th>
+              <th class="text-text-45 text-xs font-medium">Acciones</th>
+            </tr>
+            <tr class="border-b" *ngFor="let venta of vm.ventasList;let i = index">
+              <td class="text-sm text-left font-bold pl-2">#{{venta.sale_id}}</td>
+              <td class="text-sm text-center">
+                <div class="flex flex-col justify-center items-center">
+                  <span><fa-icon [icon]="['fal','calendar']" class="text-xs pr-1.5"></fa-icon>  {{ venta.sale_datecreation | date:'dd-MM-yy' }}</span>
+                  <span><fa-icon [icon]="['fal','clock']" class="text-xs pr-1.5"></fa-icon>  {{ venta.sale_datecreation| date:'h:mma' }}</span>
+                </div>
+              </td>
+              <td class="text-sm text-center">{{venta?.mesero?.user_name}}</td>
+              <td class="text-sm text-center">{{venta.customer_name}}</td>
+              <td class="text-sm text-center">S/ {{venta.sale_total | number:'1.2-2'}}</td>
+              <td>
+                <div class="flex gap-4 justify-center py-2">
+                  <ion-button class="w-10" fill="clear" (click)="openModaldetalleventa(venta)">
+                    <fa-icon [icon]="['far', 'eye']" class="text-xs text-primary"></fa-icon>
+                  </ion-button>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+
+</ng-container>
+
+
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime id="datetime"  [(ngModel)]="params.saleinit" presentation="date" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+  </ng-template>
+</ion-modal>
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime id="datetime2" [(ngModel)]="params.saleend" (ngModelChange)="loadVentasList()" presentation="date" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+  </ng-template>
+</ion-modal>
+

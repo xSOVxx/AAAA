@@ -1,0 +1,170 @@
+.content{
+    @apply flex flex-col gap-4 pt-5 px-4 overflow-auto pb-4 h-full w-full;
+    transition: padding-bottom 0.3s ease-in-out;
+    // padding-bottom: 5px
+}
+.sub-content{
+    @apply h-full w-full flex flex-col gap-1 overflow-auto;
+    --padding-bottom: calc(var(--ion-safe-area-bottom));
+}
+.sub-content1{
+    // height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+    overflow: auto;
+    column-gap: 8px;
+    --padding-bottom: calc(var(--ion-safe-area-bottom));
+}
+.check-false{
+    @apply flex-none border border-[#E4E4E4] bg-white rounded-full w-[15px] h-[15px] flex justify-center items-center;
+}
+.mesas{
+    @apply flex justify-between items-center w-full;
+}
+.title{
+    @apply font-bold text-sm leading-none font-montserrat;
+}
+.pedidos{
+    @apply text-[#646464] font-bold text-[10px] leading-none;
+}
+.mesero{
+    @apply text-[#646464] flex items-center gap-[2px] font-normal text-[10px] leading-none;
+}
+.select-salon{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+.content-salon{
+    display: flex;
+    width: 100%;
+    height: 40px;
+    gap: 8px;
+}
+ion-select::part(icon) {
+    opacity: 0 !important; /* Oculta el icono sin afectar el diseño */
+    width: 0 !important;
+    height: 0 !important;
+}
+.content-mesas{
+    width: 100%;
+    padding: 12px 8px 12px 8px;
+    background: #ECF4FF;
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 4px;
+    min-height: 58px;
+}
+.content-mesas1{
+    width: 100%;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 84px;
+    border-radius: 8px;
+}
+.elegido {
+    background-color: #E4E4E4; 
+    color: #C7C7C7;
+    border: 1px solid #C7C7C7;
+}
+.estado-libre {
+    background-color: #F5F7FC; 
+    color: #C7C7C7;
+    border: 1px solid #C7C7C7;
+}
+.estado-ocupado {
+    background-color: #FFF3EC;
+    color: #FF8947; 
+    border: 1px solid #FF8947;
+}
+.estado-precuenta {
+    background-color: #ECF4FF; 
+    color: #007bff;
+    border: 1px solid #4F8EF6;
+}
+
+ion-content {
+    --padding-top: calc(var(--ion-safe-area-top));
+}
+.icono {
+    margin-right: 8px;
+    font-size: 18px;
+    color: #333;
+}
+.title-adi{
+    width: 100%;
+    line-height: 0px;
+    display: flex;
+    gap: 4px;
+    font-size: 18px !important;
+    border: none !important;
+}
+.mesas-uni{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+.text-adi{
+    border: none !important;
+    line-height: 0px !important;
+}
+.title-mesasU{
+    font-size: 10px;
+    line-height: normal;
+    font-weight: 500;
+}
+.mesa-principal{
+    border-radius: 4px;
+    border: 1px dashed #3B82F6;
+    background-color: #F5F7FC;
+    height: 40px;
+    padding: 4px 8px;
+    width: 100%;
+    display: flex;
+    // flex-direction: column;
+    // align-items: start;
+    justify-content: center;
+    color: #3B82F6;
+}
+.deshabilitado{
+    border-radius: 4px;
+    border: 1px solid #E4E4E4;
+    background-color: #E4E4E4;
+    height: 40px;
+    padding: 4px 8px;
+    width: 100%;
+    display: flex;
+    // flex-direction: column;
+    // align-items: start;
+    justify-content: center;
+    color: #878787;
+}
+.completado{
+    border-radius: 4px;
+    border: 1px solid #E4E4E4;
+    background-color: #fff;
+    height: 40px;
+    padding: 4px 8px;
+    width: 100%;
+    display: flex;
+    // flex-direction: column;
+    // align-items: start;
+    justify-content: center;
+    color: #363636;
+}
+.text-corto{
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 110px;
+    line-height: 0px;
+}

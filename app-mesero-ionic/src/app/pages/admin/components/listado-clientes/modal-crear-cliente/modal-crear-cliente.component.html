@@ -1,0 +1,57 @@
+<div class="flex flex-col pt-5 px-4 gap-4 h-full overflow-auto"
+  *ngIf="{
+    isLading: isLoading$ | async,
+  } as vm"
+>
+  <div class="flex justify-between items-center pb-2 border-b">
+    <div class="flex items-center gap-1">
+      <fa-icon [icon]="['fal','plus-circle']" class="text-xl text-primary"></fa-icon>
+      <span class="font-montserrat text-2xl font-bold" *ngIf="!customer || !customer.customer_id">Crear Cliente</span>
+      <span class="font-montserrat text-2xl font-bold" *ngIf="customer && customer.customer_id != null">Editar Cliente</span>
+    </div>
+    <div class="cursor-pointer" (click)="closeModal()">
+      <fa-icon [icon]="['fal','xmark']" class="text-xl text-primary"></fa-icon>
+    </div>
+  </div>
+  <div class="flex gap-3 overflow-auto h-full flex-col">
+    <div class="flex gap-2 w-full">
+      <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Nombre del Cliente</span>
+        <ion-input fill="outline" placeholder="Ejm: Cliente 1" [(ngModel)]="customer.customer_name"></ion-input>
+      </div>
+       <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Telefono del Cliente</span>
+        <ion-input fill="outline" placeholder="Ejm: 999999999" [(ngModel)]="customer.customer_phone"></ion-input>
+      </div>
+    </div>
+    <div class="flex gap-2 w-full">
+      <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Tipo de documento</span>
+        <ion-select fill="outline" interface="popover" value="DNI" class="w-full custom-select relative" [(ngModel)]="customer.customer_typedocument">
+          <ion-icon slot="end" name="chevron-down-outline" class="custom-chevron"></ion-icon>
+          <ion-select-option [value]="TIPO_DOCUMENTO_DNI">DNI</ion-select-option>
+          <ion-select-option [value]="TIPO_DOCUMENTO_RUC">RUC</ion-select-option>
+        </ion-select>
+      </div>
+       <div class="flex flex-col gap-1.5 w-full">
+        <span class="text-sm">Numero de documento</span>
+        <ion-input fill="outline" placeholder="Ejm: 99999999" [(ngModel)]="customer.customer_numberdocument"></ion-input>
+      </div>
+    </div>
+       <div class="flex flex-col gap-1.5 w-full pb-5">
+        <span class="text-sm">Correo del Cliente</span>
+        <ion-input fill="outline" placeholder="Ejm: example@gmail" [(ngModel)]="customer.customer_email"></ion-input>
+      </div>
+  </div>
+
+</div>
+<div class="flex flex-none h-16 mt-4 border-t cursor-pointer">
+  <div class="w-full flex justify-center items-center flex-col border-r gap-1.5" (click)="closeModal()">
+    <fa-icon [icon]="['far','xmark-circle']" class="text-xl"></fa-icon>
+    <span class="font-medium text-xs">Cancelar</span>
+  </div>
+  <div class="w-full flex justify-center items-center flex-col gap-1.5 bg-primary" (click)="onGuardarCambios()">
+    <fa-icon [icon]="['fas','save']" class="text-xl text-white"></fa-icon>
+    <span class="font-medium text-xs text-white">Guardar cambios</span>
+  </div>
+</div>

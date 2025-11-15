@@ -1,0 +1,340 @@
+.product-content{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  overflow: auto;
+  flex-direction: column;
+  gap: 8px;
+  .asignar-cliente{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 5px 0px;
+    text-decoration-line: underline;
+    font-size: 10px;
+    font-family: 'Montserrat', sans-serif;
+    color: #3B82F6;
+  }
+  .text{
+    font-weight: 700;
+    font-size: 12px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .badge{
+    display: flex;
+    font-size: 10px;
+    border-radius: 100px;
+    padding: 0px 8px 0px 8px;
+    height: 18px;
+    background-color: #F5FBF4;
+    color: #6DC560;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    align-items: center;
+  }
+}
+.indicacion{
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: 'Montserrat', sans-serif;
+  color: #363636;
+}
+.content-pedidos{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  .pedidos{
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: auto;
+    flex: none;
+    border-bottom: 1px solid #C7C7C7;
+    &.por-pedir{
+      background: #FFF9E7;
+      .nombre-product{
+        font-size: 14px !important;
+        padding-left: 6px;
+        padding-top:4px;
+      }
+      .price{
+        font-size: 24px;
+        align-items: anchor-center;
+      }
+    }
+  }
+  .translate{
+    @apply flex transition-transform duration-300 ease-in-out h-auto;
+  }
+  .contenido{
+    display: flex;
+    // align-items: center;
+    gap: 8px;
+    height: auto;
+    // min-height: 71px;
+    padding: 8px 4px 8px 4px;
+    width: 100%;
+    flex: none;
+  }
+  .num{
+    padding: 2px 8px 0px 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #363636;
+    height: 100%;
+  }
+}
+.producto-contenido{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 5px;
+}
+.producto-normal{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.nombre-product{
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-family: 'Montserrat', sans-serif;
+}
+.descrip{
+  font-size: 12px;
+  font-weight: 400;
+  font-family: 'Montserrat', sans-serif;
+}
+.producto-normal1{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.adicionales-title{
+  flex-direction: column;
+  display: flex;
+  font-family: 'Montserrat', sans-serif;
+  color: #878787;
+  font-size: 10px;
+  font-weight: 600; 
+}
+.adicionales{
+  width: 100%;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  color: #878787;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+.ver-mas{
+  display: flex;
+  height: 22px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: #3B82F6;
+  background-color: #F5FAFE;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+.price{
+  padding: 0px 10px 0px 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3B82F6;
+  flex: none;
+  height: 100%;
+  display: flex;
+  // align-items: start;
+  width: auto;
+}
+.combo{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.nota{
+  color: #3B82F6;
+  display: flex;
+  flex: none;
+  font-weight: 600;
+  padding: 2px 8px;
+  align-items: center;
+  font-size: 8px;
+  font-family: 'Montserrat', sans-serif;
+  border-radius: 32px;
+  background: #ECF4FF;
+  width: fit-content;
+}
+.total{
+  align-self: flex-end;
+  gap: 16px;
+  display: flex;
+  flex: none;
+  height: 34px;
+  align-items: center;
+}
+.monto{
+  display: flex;
+  flex-direction: column;
+  color: #3B82F6 !important;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1;
+}
+.monto-total{
+  font-size: 28px;
+  font-weight: 700;
+  color: #3B82F6 !important;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1;
+}
+.button{
+  width: 100%;
+  display: flex;
+  gap: 16px;
+}
+ion-header {
+    --padding-top: calc(var(--ion-safe-area-top));
+}
+
+ion-content {
+  --padding-bottom: calc(var(--ion-safe-area-bottom));
+}
+.headerprinc{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background: white;
+  align-items: center;
+  padding: 20px 16px 8px 16px;
+  .header2{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    .icon1{
+        font-size: 20px;
+        color: #3B82F6;
+        cursor: pointer;
+    }
+  }
+  .btnopcion{
+    padding: 0px 8px 0px 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .iconopc{
+      text-align: center;
+      color: #363636;
+      font-size: 16px;
+      font-weight: 400;
+    }
+  }
+}
+// .icon-container {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   .arriba{
+//     display: flex;
+//     gap: 2px;
+//   }
+// }
+// p{
+//   // color:#93BAFA;
+//   text-align: center;
+//   font-family: Montserrat;
+//   font-size: 12px;
+//   font-style: normal;
+//   font-weight: 700;
+//   line-height: 16px
+// }
+// .texto.selected{
+//   color: white;
+// }
+// .contenido1{
+//   display: flex;
+//   flex-direction: column;
+// }
+// .content-sub{
+//   display: flex;
+//   width: 100%;
+//   gap: 12px;
+//   align-items: center;
+// }
+// .cont-subcuentas{
+//   width: 100%;
+//   display: flex;
+//   gap: 10px;
+//   overflow-x: auto;
+//   height: 65px;
+//   align-items: center;
+// }
+// .sub-cuentas{
+//   position: relative;
+//   width: 70px !important;
+//   flex: none;
+//   height: 48px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 4px;
+//   padding: 6px;
+//   border: 1px solid #93BAFA;
+//   color: #93BAFA;
+//   border-radius: 8px;
+// }
+// .sub-cuentas.selected {
+//   background: #93BAFA;
+//   color: white;
+// }
+// .close-button {
+//   position: absolute;
+//   top: -8px;
+//   right: -8px;
+//   width: 20px;
+//   height: 20px;
+//   background: red;
+//   color: white;
+//   border-radius: 50%;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   font-size: 12px;
+// }
+// .pedidos1{
+//   display: flex;
+//   padding: 8px 10px;
+//   border-radius: 4px;
+//   background: #F5F7FC;
+// }
+// .pedido{
+//   color:#363636;
+//   font-family: Montserrat;
+//   font-size: 14px;
+//   font-style: normal;
+//   font-weight: 700;
+// }
+// .content-subcuentas{
+//   display: flex;
+//   flex-direction: column;
+//   gap: 10px;
+// }
